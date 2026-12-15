@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440">
+<title>WichtelDisco – Kettenführung Tanzfläche</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
+.t{font-size:14px;font-weight:bold}
+.s{font-size:12px;fill:#5F5E5A}
+</style>
+<rect width="680" height="440" fill="#FFFFFF"/>
+<text class="s" x="340" y="38" text-anchor="middle">hinten</text>
+<rect x="190" y="50" width="300" height="300" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<line x1="340" y1="50" x2="340" y2="350" stroke="#888780" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M202 338V62H227V338H252V62H277V338H302V62H327V338" fill="none" stroke="#1D9E75" stroke-width="3" stroke-linejoin="round"/>
+<path d="M353 338V62H378V338H403V62H428V338H453V62H478V338" fill="none" stroke="#D85A30" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="202" cy="338" r="5" fill="#085041"/>
+<circle cx="353" cy="338" r="5" fill="#993C1D"/>
+<text class="s" x="340" y="372" text-anchor="middle">vorne</text>
+<line x1="510" y1="160" x2="532" y2="160" stroke="#1D9E75" stroke-width="3"/>
+<text class="t" x="540" y="165">Kette 5</text>
+<text class="s" x="540" y="184">GPIO 33, linke Hälfte</text>
+<line x1="510" y1="230" x2="532" y2="230" stroke="#D85A30" stroke-width="3"/>
+<text class="t" x="540" y="235">Kette 6</text>
+<text class="s" x="540" y="254">GPIO 23, rechte Hälfte</text>
+<text class="s" x="340" y="404" text-anchor="middle">Draufsicht 30 × 30 cm: je 6 Reihen von vorn nach hinten, ca. 2,5 cm Abstand. Punkt = Anfang.</text>
+<text class="s" x="340" y="424" text-anchor="middle">Darunter weißer Untergrund, darüber Butterbrotpapier und die transparente Platte.</text>
+</svg>

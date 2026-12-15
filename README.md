@@ -69,9 +69,14 @@ zwei Ketten. Die beiden Ketten einer Kante versetzt legen (LEDs abwechselnd) und
 | 2 | HRu → HLu → hoch → VLo → VRo → runter → HRu |
 | 3 | VRu → HRu → hoch → HLo → VLo → runter → VRu |
 | 4 | HLu → VLu → hoch → VRo → HRo → runter → HLu |
+| 5 | Tanzfläche links: 6 Reihen von vorn nach hinten, Schlangenlinie |
+| 6 | Tanzfläche rechts: 6 Reihen von vorn nach hinten, Schlangenlinie |
 
-Die Tanzfläche bekommt Kette 5 (links) und Kette 6 (rechts) in Schlangenlinien auf weißem
-Untergrund, darüber Butterbrotpapier zum Streuen und die transparente Platte.
+![Tanzfläche](docs/tanzflaeche.svg)
+
+Die Reihen liegen etwa 2,5 cm auseinander, so passen die 2 m einer Kette genau auf eine
+Bodenhälfte (15 × 30 cm). Darunter ein weißer Untergrund (Papier oder Alufolie), darüber
+Butterbrotpapier zum Streuen und die transparente Platte.
 
 ## Lichteffekte
 
