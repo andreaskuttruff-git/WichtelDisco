@@ -55,25 +55,6 @@ VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen de
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
 Ist es zu leise: VCC an 5V und je 1 kΩ in die Leitungen TX → GPIO 16 und BUSY → GPIO 34.
 
-**Helligkeit:** Mit 68 Ω fließen pro Kette etwa 25–30 mA, ungefähr so viel wie mit den
-Knopfzellen. Zu dunkel: 47 Ω, nicht unter 33 Ω.
-
-### Ein Lichterketten-Kanal (6× aufbauen)
-
-```
-+5V ── 68 Ω ── Kette (+) ── Kette (−) ── Drain ┐
-                                              2N7000
-GPIO ── 220 Ω ──┬──────────────────────── Gate ┤
-                10 kΩ                          │
-                │                       Source ┘
-               GND                             GND
-```
-
-2N7000 von vorn (flache Seite zu dir, Beine unten): **Source – Gate – Drain**.
-Vor dem Einbau mit dem Multimeter (Diodentest) prüfen.
-
-Alle GND verbinden. Das Netzteil versorgt ESP32 (Pin 5V), PIR und Lichterketten.
-
 ## Kettenführung am Würfel
 
 ![Kettenführung](docs/kettenfuehrung.svg)

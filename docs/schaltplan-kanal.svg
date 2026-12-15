@@ -43,6 +43,10 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="t" x="490" y="230">2N7000 von vorn</text>
 <text class="s" x="490" y="251">flache Seite zu dir,</text>
 <text class="s" x="490" y="269">Beine unten: S · G · D</text>
+<text class="s" x="490" y="287">vorher mit Multimeter prüfen</text>
+<text class="t" x="490" y="70">Helligkeit</text>
+<text class="s" x="490" y="91">68 Ω ≈ 25–30 mA pro Kette</text>
+<text class="s" x="490" y="109">zu dunkel: 47 Ω (min. 33 Ω)</text>
 <text class="t" x="490" y="310">6× aufbauen</text>
 <text class="s" x="490" y="331">GPIO 25, 26, 27</text>
 <text class="s" x="490" y="349">GPIO 32, 33, 23</text>
