@@ -1,4 +1,4 @@
-# Wichteldisko
+# WichtelDisco
 
 Eine Mini-Disko für Wichtel: ein Holzwürfel (30 cm) mit Lichterketten, Spiegelkugel
 und leuchtender Tanzfläche. Kommt jemand vorbei, startet ein Bewegungsmelder die Show:
