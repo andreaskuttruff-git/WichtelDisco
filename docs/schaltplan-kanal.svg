@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="450" viewBox="0 0 680 450">
 <title>WichtelDisco – ein Lichterketten-Kanal</title>
 <style>
 text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
@@ -6,7 +6,10 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 .s{font-size:12px}
 .w{stroke:#5F5E5A;stroke-width:1.2;fill:none}
 </style>
-<rect width="680" height="400" fill="#FFFFFF"/>
+<rect width="680" height="450" fill="#FFFFFF"/>
+<text x="40" y="34" style="font-size:18px;font-weight:bold">Kanaltreiber für eine Lichterkette</text>
+<line x1="40" y1="44" x2="640" y2="44" stroke="#D3D1C7" stroke-width="1"/>
+<g transform="translate(0,50)">
 <text class="t" x="410" y="36" text-anchor="middle">+5 V Netzteil</text>
 <line class="w" x1="410" y1="45" x2="410" y2="70"/>
 <rect class="w" x="404" y="70" width="12" height="40"/>
@@ -50,4 +53,5 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="t" x="490" y="310">6× aufbauen</text>
 <text class="s" x="490" y="331">GPIO 25, 26, 27</text>
 <text class="s" x="490" y="349">GPIO 32, 33, 23</text>
+</g>
 </svg>
