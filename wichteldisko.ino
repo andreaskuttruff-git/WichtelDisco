@@ -1,0 +1,325 @@
+/*
+  WICHTELDISKO  –  AZ-Delivery ESP32 DevKitC V4 (ESP32-WROOM-32, 38 Pins)
+  ------------------------------------------------------------
+  6 Micro-Lichterketten einzeln + DFPlayer Mini (mono) + PIR
+
+  Ablauf:
+    Ruhe     -> Lichterketten glimmen und atmen leise
+    Trigger  -> Bewegungsmelder (PIR) oder BOOT-Taste zum Testen
+    Show     -> zufälliges Lied + Lichteffekte im Takt,
+                endet mit dem Lied (BUSY-Pin), spätestens nach MAX_SHOW
+    Pause    -> 20 s Sperrzeit, dann wieder Ruhe
+
+  Arduino IDE:
+    Board-Paket "esp32" von Espressif (Version 3.x)
+    Board: "ESP32 Dev Module"
+    Bibliothek: DFRobotDFPlayerMini
+
+  AUFBAU / KANÄLE
+  ------------------------------------------------------------
+    Kanal 1  GPIO 25 : Gerüst, Ring 1 (Kette 1)
+    Kanal 2  GPIO 26 : Gerüst, Ring 2 (Kette 2)
+    Kanal 3  GPIO 27 : Gerüst, Ring 3 (Kette 3)
+    Kanal 4  GPIO 32 : Gerüst, Ring 4 (Kette 4)
+    Kanal 5  GPIO 33 : Tanzfläche links,  Kette 5
+    Kanal 6  GPIO 23 : Tanzfläche rechts, Kette 6
+
+  Würfel 30 cm. Ecken: VL/VR = vorne links/rechts, HL/HR = hinten
+  links/rechts, u = unten, o = oben. Jede Gerüst-Kette ist ein Ring
+  über 6 Kanten (180 cm), jede Kante trägt genau 2 Ketten (versetzt):
+    Ring 1: VLu > VRu > VRo > HRo > HLo > HLu > VLu
+    Ring 2: HRu > HLu > HLo > VLo > VRo > VRu > HRu
+    Ring 3: VRu > HRu > HRo > HLo > VLo > VLu > VRu
+    Ring 4: HLu > VLu > VLo > VRo > HRo > HRu > HLu
+
+  Pro Kanal (6x aufbauen):
+    GPIO   -> 220 Ω -> Gate MOSFET (BS170 oder 2N7000)
+    Gate   -> 10 kΩ -> GND
+    Source -> GND
+    Drain  -> Minus-Draht der Kette
+    Plus-Draht der Kette -> 68 Ω -> +5V
+
+    Pinbelegung (flache Seite zu dir, Beinchen nach unten, von links):
+      BS170 : Drain - Gate - Source
+      2N7000: Source - Gate - Drain      (Achtung, umgekehrt!)
+
+  DFPlayer Mini (mono, läuft an 3,3 V, dann passen alle Pegel zum ESP32)
+    VCC  -> 3V3
+    GND  -> GND
+    TX   -> GPIO 16 (RX2)
+    RX   -> GPIO 17 (TX2) über 1 kΩ
+    BUSY -> GPIO 34
+    SPK1 / SPK2 -> beide Lautsprecher PARALLEL (Plus an Plus, Minus an Minus)
+    DAC_L / DAC_R bleiben frei
+
+    Zu leise? Dann VCC an 5V und je 1 kΩ in die Leitungen
+    TX -> GPIO 16 und BUSY -> GPIO 34 (Schutz für den ESP32).
+
+  PIR HC-SR501
+    VCC -> 5V,  GND -> GND,  OUT -> GPIO 35
+    Zeit-Poti ganz nach links, ca. 1 min Aufwärmzeit
+
+  Board: 5V vom Netzteil an Pin "5V".  Alle GND verbinden!  Netzteil 5V / 2A.
+
+  SD-KARTE (FAT32): /mp3/0001.mp3, /mp3/0002.mp3, ...
+*/
+
+#include <DFRobotDFPlayerMini.h>
+#include <WiFi.h>
+#include <Preferences.h>   // merkt sich das letzte Lied, auch nach Stromausfall
+
+// ---------- Pins ----------
+const uint8_t NUM_CH = 6;
+const uint8_t CH_PINS[NUM_CH] = { 25, 26, 27, 32, 33, 23 };
+enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/rechts
+
+#define DF_RX       16   // <- TX vom DFPlayer
+#define DF_TX       17   // -> RX vom DFPlayer (über 1 kΩ)
+#define BUSY_PIN    34   // LOW = Lied läuft
+#define PIR_PIN     35
+#define BUTTON_PIN  0    // BOOT-Taste
+
+// ---------- Einstellungen ----------
+const uint8_t  NUM_TRACKS   = 13;      // Anzahl MP3s im Ordner /mp3
+const uint8_t  VOLUME       = 20;      // 0–30
+const uint16_t BPM          = 120;     // Takt der Lichteffekte
+const uint8_t  MAX_LEVEL    = 255;     // maximale Helligkeit 0–255
+const uint8_t  IDLE_LEVEL   = 40;      // Helligkeit im Ruhemodus
+const uint32_t FALLBACK_SHOW = 60000;  // ms, falls BUSY nicht angeschlossen
+const uint32_t MAX_SHOW     = 120000;  // ms, Show endet spätestens hier
+const uint32_t COOLDOWN     = 20000;   // ms
+const uint32_t EFFECT_TIME  = 8000;    // ms pro Effekt
+
+// ---------- Globale Variablen ----------
+HardwareSerial dfSerial(2);
+DFRobotDFPlayerMini player;
+Preferences prefs;
+uint8_t lastTrack = 0;       // zuletzt gespieltes Lied (0 = noch keins)
+
+enum State { IDLE, SHOW, PAUSE };
+State state = IDLE;
+uint32_t stateStart  = 0;
+uint32_t effectStart = 0;
+uint8_t  effect      = 0;
+const uint8_t NUM_EFFECTS = 7;
+
+bool     busySeen  = false;   // hat der DFPlayer "spielt" gemeldet?
+uint32_t busyHighSince = 0;
+
+uint8_t level[NUM_CH] = { 0 };
+
+// ---------- Hilfsfunktionen ----------
+uint32_t beatMs()    { return 60000UL / BPM; }
+uint32_t showTime()  { return millis() - stateStart; }
+uint32_t beatCount() { return showTime() / beatMs(); }
+float    beatPhase() { return (showTime() % beatMs()) / (float)beatMs(); }  // 0..1
+uint8_t  decay()     { float p = 1.0 - beatPhase(); return p * p * 255; }   // Blitz, der abklingt
+
+// Helligkeit mit Gamma-Korrektur
+void setCh(uint8_t ch, uint8_t v) {
+  level[ch] = v;
+  uint16_t g = (uint16_t)v * v / 255;
+  ledcWrite(CH_PINS[ch], (uint32_t)g * MAX_LEVEL / 255);
+}
+void setAll(uint8_t v) { for (uint8_t i = 0; i < NUM_CH; i++) setCh(i, v); }
+void setFrame(uint8_t v) { for (uint8_t i = G1; i <= G4; i++) setCh(i, v); }
+void setFloor(uint8_t v) { setCh(FL, v); setCh(FR, v); }
+
+// Sinuswelle 0..255
+uint8_t wave(float hz, float offset) {
+  float s = sin(2 * PI * (hz * millis() / 1000.0 + offset));
+  return (uint8_t)((s + 1) * 127.5);
+}
+
+// ---------- Effekte ----------
+// 1) Karussell: Ringe in der Reihenfolge 1,3,2,4 -> das Licht wandert
+//    unten und oben im Kreis um den Würfel; Tanzfläche links/rechts
+void fxChase() {
+  uint8_t step = (showTime() / (beatMs() / 2)) % 4;   // halber Beat pro Schritt
+  const uint8_t order[4] = { G1, G3, G2, G4 };
+  for (uint8_t i = 0; i < 4; i++) setCh(order[i], i == step ? 255 : 15);
+  bool left = beatCount() % 2;
+  setCh(FL, left ? decay() : 10);
+  setCh(FR, left ? 10 : decay());
+}
+
+// 2) Puls: alles blitzt auf dem Beat
+void fxPulse() {
+  setAll(decay());
+}
+
+// 3) Wechselblinker: Ringe 1+2 gegen 3+4 -> auf allen waagerechten
+//    Kanten springt das Licht zwischen den versetzten LEDs hin und her
+void fxAlternate() {
+  bool a = beatCount() % 2;
+  setCh(G1, a ? 255 : 10);  setCh(G2, a ? 255 : 10);
+  setCh(G3, a ? 10 : 255);  setCh(G4, a ? 10 : 255);
+  setCh(FL, a ? 10 : 200);  setCh(FR, a ? 200 : 10);
+}
+
+// 4) Sprung: Tanzfläche -> Ringe 1+2 -> Ringe 3+4 -> alles
+void fxRise() {
+  uint8_t step = beatCount() % 4;
+  setFloor(step == 0 || step == 3 ? decay() : 10);
+  uint8_t a = (step == 1 || step == 3) ? decay() : 10;
+  uint8_t b = (step == 2 || step == 3) ? decay() : 10;
+  setCh(G1, a); setCh(G2, a);
+  setCh(G3, b); setCh(G4, b);
+}
+
+// 5) Welle: weiches Wogen durch alle 6 Kanäle
+void fxWave() {
+  float hz = BPM / 120.0;
+  const uint8_t order[NUM_CH] = { FL, G1, G3, FR, G2, G4 };
+  for (uint8_t i = 0; i < NUM_CH; i++) setCh(order[i], wave(hz, i / (float)NUM_CH));
+}
+
+// 6) Funkeln: zufällige Kette blitzt im halben Takt
+uint32_t lastSparkle = 0;
+void fxSparkle() {
+  for (uint8_t i = 0; i < NUM_CH; i++) setCh(i, level[i] > 12 ? level[i] - 12 : 0);
+  if (millis() - lastSparkle > beatMs() / 2) {
+    lastSparkle = millis();
+    setCh(random(NUM_CH), 255);
+  }
+}
+
+// 7) Bass-Boden: Tanzfläche hämmert im Takt, Gerüst atmet langsam
+void fxFloorBass() {
+  setFloor(decay());
+  for (uint8_t i = G1; i <= G4; i++) setCh(i, 20 + wave(0.25, i / 4.0) / 3);
+}
+
+// Kurzes Stroboskop beim Effektwechsel
+bool strobe() {
+  if (millis() - effectStart < 400) {
+    setAll(((millis() / 50) % 2) ? 255 : 0);
+    return true;
+  }
+  return false;
+}
+
+// Ruhemodus: leises Atmen, Tanzfläche etwas heller
+void fxIdle() {
+  for (uint8_t i = G1; i <= G4; i++)
+    setCh(i, 6 + (uint16_t)wave(0.15, i / 4.0) * (IDLE_LEVEL - 6) / 255);
+  setFloor(10 + (uint16_t)wave(0.1, 0) * (IDLE_LEVEL + 10) / 255);
+}
+
+// ---------- Ablauf ----------
+// Zufälliges Lied, aber nie dasselbe wie beim letzten Mal
+uint8_t pickTrack() {
+  uint8_t t = 1;
+  if (NUM_TRACKS > 1) {
+    do { t = random(1, NUM_TRACKS + 1); } while (t == lastTrack);
+  }
+  lastTrack = t;
+  prefs.putUChar("last", t);   // im Flash speichern
+  return t;
+}
+
+void startShow() {
+  state = SHOW;
+  stateStart = effectStart = millis();
+  effect = 0;
+  busySeen = false;
+  busyHighSince = 0;
+  uint8_t track = pickTrack();
+  player.playMp3Folder(track);
+  Serial.printf("Disko an! Lied %u\n", track);
+}
+
+void stopShow() {
+  state = PAUSE;
+  stateStart = millis();
+  player.stop();
+  Serial.println(F("Disko aus."));
+}
+
+bool triggered() {
+  return digitalRead(PIR_PIN) == HIGH || digitalRead(BUTTON_PIN) == LOW;
+}
+
+// Ist die Show vorbei?
+bool showOver() {
+  uint32_t t = showTime();
+  if (t > MAX_SHOW) return true;
+
+  bool playing = digitalRead(BUSY_PIN) == LOW;
+  if (playing) { busySeen = true; busyHighSince = 0; }
+
+  if (busySeen) {
+    // Lied ist zu Ende, wenn BUSY eine halbe Sekunde HIGH bleibt
+    if (!playing) {
+      if (busyHighSince == 0) busyHighSince = millis();
+      if (millis() - busyHighSince > 500) return true;
+    }
+    return false;
+  }
+  // BUSY hat nie "spielt" gemeldet -> feste Showdauer
+  return t > FALLBACK_SHOW;
+}
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.mode(WIFI_OFF);   // WLAN wird nicht gebraucht
+
+  pinMode(PIR_PIN, INPUT);
+  pinMode(BUSY_PIN, INPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  for (uint8_t i = 0; i < NUM_CH; i++) {
+    ledcAttach(CH_PINS[i], 1000, 8);   // 1 kHz, 8 Bit
+    setCh(i, 0);
+  }
+
+  dfSerial.begin(9600, SERIAL_8N1, DF_RX, DF_TX);
+  delay(1000);
+  if (player.begin(dfSerial)) {
+    Serial.println(F("DFPlayer bereit."));
+  } else {
+    // Viele Nachbauten antworten nicht korrekt, spielen aber trotzdem.
+    Serial.println(F("DFPlayer antwortet nicht - versuche es trotzdem."));
+  }
+  delay(200);
+  player.volume(VOLUME);
+  randomSeed(esp_random());
+
+  prefs.begin("disko", false);
+  lastTrack = prefs.getUChar("last", 0);
+  Serial.printf("Zuletzt gespielt: Lied %u\n", lastTrack);
+}
+
+void loop() {
+  switch (state) {
+    case IDLE:
+      fxIdle();
+      if (triggered()) startShow();
+      break;
+
+    case SHOW:
+      if (millis() - effectStart > EFFECT_TIME) {
+        effect = (effect + 1) % NUM_EFFECTS;
+        effectStart = millis();
+      }
+      if (!strobe()) {
+        switch (effect) {
+          case 0: fxChase();     break;
+          case 1: fxPulse();     break;
+          case 2: fxAlternate(); break;
+          case 3: fxRise();      break;
+          case 4: fxWave();      break;
+          case 5: fxSparkle();   break;
+          case 6: fxFloorBass(); break;
+        }
+      }
+      if (showOver()) stopShow();
+      break;
+
+    case PAUSE:
+      for (uint8_t i = 0; i < NUM_CH; i++) setCh(i, level[i] > 2 ? level[i] - 2 : 0);
+      if (millis() - stateStart > COOLDOWN) state = IDLE;
+      break;
+  }
+  delay(10);
+}
