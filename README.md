@@ -24,8 +24,15 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | MOSFET 2N7000 | 6 |
 | Widerstände 68 Ω / 220 Ω / 10 kΩ | je 6 |
 | Widerstand 1 kΩ | 1 |
+| Elko 100 µF (Puffer am DFPlayer) | 1 |
 | Netzteil 5 V / 2 A | 1 |
 | Mini-Spiegelkugel (nur aufgehängt) | 1 |
+
+## Schaltplan
+
+![Schaltplan Übersicht](docs/schaltplan-uebersicht.svg)
+
+![Ein Lichterketten-Kanal](docs/schaltplan-kanal.svg)
 
 ## Pinbelegung
 
@@ -43,8 +50,13 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | PIR OUT | 35 |
 | Test-Taste (BOOT) | 0 |
 
-**DFPlayer:** VCC an 3V3 (dann passen alle Pegel zum ESP32). Ist es zu leise: VCC an 5V
-und je 1 kΩ in die Leitungen TX → GPIO 16 und BUSY → GPIO 34.
+**DFPlayer:** VCC an 3V3 (dann passen alle Pegel zum ESP32). Einen Elko 100 µF direkt an
+VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen des
+Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
+Ist es zu leise: VCC an 5V und je 1 kΩ in die Leitungen TX → GPIO 16 und BUSY → GPIO 34.
+
+**Helligkeit:** Mit 68 Ω fließen pro Kette etwa 25–30 mA, ungefähr so viel wie mit den
+Knopfzellen. Zu dunkel: 47 Ω, nicht unter 33 Ω.
 
 ### Ein Lichterketten-Kanal (6× aufbauen)
 
@@ -63,6 +75,8 @@ Vor dem Einbau mit dem Multimeter (Diodentest) prüfen.
 Alle GND verbinden. Das Netzteil versorgt ESP32 (Pin 5V), PIR und Lichterketten.
 
 ## Kettenführung am Würfel
+
+![Kettenführung](docs/kettenfuehrung.svg)
 
 Ecken: VL/VR = vorne links/rechts, HL/HR = hinten links/rechts, u = unten, o = oben.
 Jede Gerüst-Kette läuft als Ring über 6 Kanten (180 cm), jede der 12 Kanten trägt genau

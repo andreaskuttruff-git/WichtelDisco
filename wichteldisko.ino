@@ -49,6 +49,7 @@
     TX   -> GPIO 16 (RX2)
     RX   -> GPIO 17 (TX2) über 1 kΩ
     BUSY -> GPIO 34
+    Elko 100 µF direkt an VCC/GND (Minus an GND) als Puffer
     SPK1 / SPK2 -> beide Lautsprecher PARALLEL (Plus an Plus, Minus an Minus)
     DAC_L / DAC_R bleiben frei
 

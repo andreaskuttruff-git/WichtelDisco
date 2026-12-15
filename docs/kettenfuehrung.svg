@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="260" viewBox="0 0 680 260">
+<title>WichtelDisco – Kettenführung am 30-cm-Würfel</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
+.t{font-size:14px;font-weight:bold}
+.s{font-size:12px;fill:#5F5E5A}
+</style>
+<rect width="680" height="260" fill="#FFFFFF"/>
+<g fill="none" stroke="#888780" stroke-width="0.8">
+<path d="M40 70H124V154H40Z M76 42H160V126H76Z M40 70L76 42 M124 70L160 42 M124 154L160 126 M40 154L76 126"/>
+<path d="M200 70H284V154H200Z M236 42H320V126H236Z M200 70L236 42 M284 70L320 42 M284 154L320 126 M200 154L236 126"/>
+<path d="M360 70H444V154H360Z M396 42H480V126H396Z M360 70L396 42 M444 70L480 42 M444 154L480 126 M360 154L396 126"/>
+<path d="M520 70H604V154H520Z M556 42H640V126H556Z M520 70L556 42 M604 70L640 42 M604 154L640 126 M520 154L556 126"/>
+</g>
+<g fill="none" stroke="#D85A30" stroke-width="3" stroke-linejoin="round">
+<polyline points="40,154 124,154 124,70 160,42 76,42 76,126 40,154"/>
+<polyline points="320,126 236,126 236,42 200,70 284,70 284,154 320,126"/>
+<polyline points="444,154 480,126 480,42 396,42 360,70 360,154 444,154"/>
+<polyline points="556,126 520,154 520,70 604,70 640,42 640,126 556,126"/>
+</g>
+<g fill="#993C1D">
+<circle cx="40" cy="154" r="5"/><circle cx="320" cy="126" r="5"/><circle cx="444" cy="154" r="5"/><circle cx="556" cy="126" r="5"/>
+</g>
+<text class="t" x="100" y="188" text-anchor="middle">Ring 1 (GPIO 25)</text>
+<text class="s" x="100" y="207" text-anchor="middle">Start vorne links</text>
+<text class="t" x="260" y="188" text-anchor="middle">Ring 2 (GPIO 26)</text>
+<text class="s" x="260" y="207" text-anchor="middle">Start hinten rechts</text>
+<text class="t" x="420" y="188" text-anchor="middle">Ring 3 (GPIO 27)</text>
+<text class="s" x="420" y="207" text-anchor="middle">Start vorne rechts</text>
+<text class="t" x="580" y="188" text-anchor="middle">Ring 4 (GPIO 32)</text>
+<text class="s" x="580" y="207" text-anchor="middle">Start hinten links</text>
+<text class="s" x="340" y="242" text-anchor="middle">Vorderes Quadrat = Vorderseite. Punkt = Anfang und Ende der Kette, jeweils unten.</text>
+</svg>
