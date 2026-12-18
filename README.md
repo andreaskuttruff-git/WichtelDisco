@@ -9,6 +9,7 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 1. **Ruhe:** Die Lichterketten glimmen und atmen leise.
 2. **Show:** Bewegungsmelder (oder BOOT-Taste) startet ein zufälliges Lied, nie dasselbe
    wie beim letzten Mal. Dazu wechseln alle 8 s die Lichteffekte, jeweils mit kurzem Stroboskop.
+   BOOT während der Show oder Pause springt sofort zum nächsten Lied.
 3. **Ende:** Die Show endet mit dem Lied (BUSY-Pin des DFPlayers), spätestens nach 2 min.
 4. **Pause:** 20 s Sperrzeit, dann wieder Ruhe.
 

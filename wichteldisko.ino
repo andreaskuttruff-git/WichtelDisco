@@ -9,6 +9,7 @@
     Show     -> zufälliges Lied + Lichteffekte im Takt,
                 endet mit dem Lied (BUSY-Pin), spätestens nach MAX_SHOW
     Pause    -> 20 s Sperrzeit, dann wieder Ruhe
+    BOOT     -> in Show oder Pause: sofort nächstes Lied
 
   Arduino IDE:
     Board-Paket "esp32" von Espressif (Version 3.x)
@@ -235,8 +236,21 @@ void stopShow() {
   Serial.println(F("Disko aus."));
 }
 
+// BOOT-Taste: meldet nur den Moment des Drückens (entprellt)
+bool buttonPressed() {
+  static bool last = HIGH;
+  static uint32_t lastChange = 0;
+  bool now = digitalRead(BUTTON_PIN);
+  if (now != last && millis() - lastChange > 50) {
+    last = now;
+    lastChange = millis();
+    return now == LOW;
+  }
+  return false;
+}
+
 bool triggered() {
-  return digitalRead(PIR_PIN) == HIGH || digitalRead(BUTTON_PIN) == LOW;
+  return digitalRead(PIR_PIN) == HIGH || buttonPressed();
 }
 
 // Ist die Show vorbei?
@@ -337,12 +351,14 @@ void loop() {
           case 6: fxFloorBass(); break;
         }
       }
-      if (showOver()) stopShow();
+      if (buttonPressed()) startShow();      // BOOT während der Show: nächstes Lied
+      else if (showOver()) stopShow();
       break;
 
     case PAUSE:
       for (uint8_t i = 0; i < NUM_CH; i++) setCh(i, level[i] > 2 ? level[i] - 2 : 0);
-      if (millis() - stateStart > COOLDOWN) state = IDLE;
+      if (buttonPressed()) startShow();      // BOOT überspringt die Pause
+      else if (millis() - stateStart > COOLDOWN) state = IDLE;
       break;
   }
   delay(10);
