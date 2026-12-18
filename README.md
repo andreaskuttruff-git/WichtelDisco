@@ -114,3 +114,10 @@ sobald „Connecting…“ erscheint, oder dauerhaft einen 10-µF-Elko zwischen 
 
 Alternativ geht auch die Arduino IDE (Board „ESP32 Dev Module“, esp32-Paket 3.x,
 Bibliothek DFRobotDFPlayerMini).
+
+## Test-Sketch Bewegungsmelder
+
+`tests/pir-test/` liest nur den Bewegungsmelder an GPIO 13 aus: Eine LED an GPIO 2
+(mit 220 Ω gegen GND) leuchtet, solange er „Bewegung“ meldet, und jede Änderung
+erscheint im seriellen Monitor. Flashen im Ordner `tests/pir-test` mit
+`pio run -t upload`; danach im Hauptordner die Disko wieder aufspielen.
