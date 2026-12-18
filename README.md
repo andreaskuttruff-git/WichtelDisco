@@ -49,7 +49,7 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | DFPlayer TX → ESP32 RX2 (über 1 kΩ) | 16 |
 | ESP32 TX2 → DFPlayer RX (über 1 kΩ) | 17 |
 | DFPlayer BUSY (über 1 kΩ) | 19 |
-| PIR OUT | 35 |
+| PIR OUT | 13 |
 | Test-Taste (BOOT) | 0 |
 
 **DFPlayer:** VCC über eine Diode 1N4007 an 5V (Ring zum DFPlayer), das ergibt etwa 4 V.

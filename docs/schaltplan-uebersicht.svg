@@ -21,7 +21,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="s" x="262" y="289">GPIO 19</text>
 <text class="s" x="262" y="324">GND</text>
 <text class="s" x="418" y="184" text-anchor="end">5V</text>
-<text class="s" x="418" y="219" text-anchor="end">GPIO 35</text>
+<text class="s" x="418" y="219" text-anchor="end">GPIO 13</text>
 <text class="s" x="418" y="254" text-anchor="end">GND</text>
 <text class="s" x="418" y="364" text-anchor="end">GPIO 25 / 26 / 27</text>
 <text class="s" x="418" y="394" text-anchor="end">GPIO 32 / 33 / 23</text>

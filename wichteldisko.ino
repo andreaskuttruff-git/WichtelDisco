@@ -56,7 +56,7 @@
     DAC_L / DAC_R bleiben frei
 
   PIR HC-SR501
-    VCC -> 5V,  GND -> GND,  OUT -> GPIO 35
+    VCC -> 5V,  GND -> GND,  OUT -> GPIO 13
     Zeit-Poti ganz nach links, ca. 1 min Aufwärmzeit
 
   Board: 5V vom Netzteil an Pin "5V".  Alle GND verbinden!  Netzteil 5V / 2A.
@@ -76,7 +76,7 @@ enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/recht
 #define DF_RX       16   // <- TX vom DFPlayer
 #define DF_TX       17   // -> RX vom DFPlayer (über 1 kΩ)
 #define BUSY_PIN    19   // LOW = Lied läuft
-#define PIR_PIN     35
+#define PIR_PIN     13
 #define BUTTON_PIN  0    // BOOT-Taste
 
 // ---------- Einstellungen ----------
@@ -277,7 +277,7 @@ void setup() {
   Serial.begin(115200);
   WiFi.mode(WIFI_OFF);   // WLAN wird nicht gebraucht
 
-  pinMode(PIR_PIN, INPUT);
+  pinMode(PIR_PIN, INPUT_PULLDOWN);   // ohne Sensor: sicher "keine Bewegung"
   pinMode(BUSY_PIN, INPUT_PULLUP);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
 
