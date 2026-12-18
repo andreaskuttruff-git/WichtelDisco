@@ -25,6 +25,7 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | Widerstände 68 Ω / 220 Ω / 10 kΩ | je 6 |
 | Widerstand 1 kΩ | 3 |
 | Elko 100 µF (Puffer am DFPlayer) | 1 |
+| Diode 1N4007 (DFPlayer-Versorgung) | 1 |
 | Netzteil 5 V / 2 A | 1 |
 | Mini-Spiegelkugel (nur aufgehängt) | 1 |
 
@@ -50,8 +51,9 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | PIR OUT | 35 |
 | Test-Taste (BOOT) | 0 |
 
-**DFPlayer:** VCC an 5V. An 3V3 bricht die Spannung beim Abspielen ein, dann antwortet der
-DFPlayer nicht und der USB-Chip des ESP32-Boards hängt sich auf. Die 1-kΩ-Widerstände in TX,
+**DFPlayer:** VCC über eine Diode 1N4007 an 5V (Ring zum DFPlayer), das ergibt etwa 4 V.
+An 3V3 bricht die Spannung beim Abspielen ein, dann antwortet der DFPlayer nicht und der
+USB-Chip des ESP32-Boards hängt sich auf. An vollen 5 V wird der DFPlayer spürbar warm. Die 1-kΩ-Widerstände in TX,
 RX und BUSY schützen die 3,3-V-Eingänge des ESP32. Einen Elko 100 µF direkt an
 VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen des
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.

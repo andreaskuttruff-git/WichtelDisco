@@ -43,9 +43,9 @@
       BS170 : Drain - Gate - Source
       2N7000: Source - Gate - Drain      (Achtung, umgekehrt!)
 
-  DFPlayer Mini (mono, an 5 V; an 3,3 V bricht die Spannung beim Abspielen ein
-  und der USB-Chip des ESP32-Boards hängt sich auf)
-    VCC  -> 5V
+  DFPlayer Mini (mono, an ca. 4 V: 5V über Diode 1N4007, Ring zum DFPlayer.
+  An 3,3 V bricht die Spannung beim Abspielen ein, an vollen 5 V wird er warm.)
+    VCC  -> Diode 1N4007 -> 5V
     GND  -> GND
     TX   -> GPIO 16 (RX2) über 1 kΩ
     RX   -> GPIO 17 (TX2) über 1 kΩ

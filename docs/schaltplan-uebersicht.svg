@@ -36,7 +36,11 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="s" x="160" y="289" text-anchor="end">BUSY</text>
 <text class="s" x="160" y="324" text-anchor="end">GND</text>
 </g>
-<line class="w" x1="170" y1="180" x2="250" y2="180"/>
+<line class="w" x1="170" y1="180" x2="200" y2="180"/>
+<polygon points="220,173 220,187 204,180" fill="none" stroke="#5F5E5A" stroke-width="1.2"/>
+<line class="w" x1="204" y1="173" x2="204" y2="187"/>
+<line class="w" x1="220" y1="180" x2="250" y2="180"/>
+<text class="s" x="212" y="167" text-anchor="middle">1N4007</text>
 <line class="w" x1="170" y1="215" x2="195" y2="215"/>
 <rect class="w" x="195" y="210" width="30" height="10"/>
 <line class="w" x1="225" y1="215" x2="250" y2="215"/>
@@ -80,5 +84,5 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="s" x="575" y="483" text-anchor="middle">je 68 Ω an 5 V</text>
 </g>
 <text class="s" x="340" y="530" text-anchor="middle">Alle GND verbinden. Das Netzteil versorgt ESP32 (Pin 5V), PIR und Lichterketten.</text>
-<text class="s" x="340" y="550" text-anchor="middle">Elko 100 µF direkt an VCC und GND des DFPlayers (Minus an GND).</text>
+<text class="s" x="340" y="550" text-anchor="middle">Elko 100 µF direkt an VCC und GND des DFPlayers (Minus an GND), Diode: Ring zum DFPlayer.</text>
 </svg>
