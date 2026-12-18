@@ -121,3 +121,8 @@ Bibliothek DFRobotDFPlayerMini).
 (mit 220 Ω gegen GND) leuchtet, solange er „Bewegung“ meldet, und jede Änderung
 erscheint im seriellen Monitor. Flashen im Ordner `tests/pir-test` mit
 `pio run -t upload`; danach im Hauptordner die Disko wieder aufspielen.
+
+Zum Einstellen der Empfindlichkeit (Sx-Poti) zeigt `tests/pir-test/pir-anzeige.py`
+den Zustand groß am Bildschirm (grün = Bewegung, grau = ruhig) und piept bei jeder
+Auslösung, so hört man auch von der Tür aus, ab wo der Sensor reagiert:
+`python tests/pir-test/pir-anzeige.py COM4` (braucht `pyserial`, der Test-Sketch muss laufen).
