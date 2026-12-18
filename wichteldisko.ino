@@ -305,6 +305,9 @@ void setup() {
     // Viele Nachbauten antworten nicht korrekt, spielen aber trotzdem.
     Serial.println(F("DFPlayer antwortet nicht - versuche es trotzdem."));
   }
+  // Ab hier nicht mehr auf Bestätigungen warten: Antwortet der Player nicht,
+  // bleibt die Bibliothek sonst beim zweiten Befehl in einer Endlosschleife hängen.
+  player.begin(dfSerial, false, false);
   delay(200);
   player.volume(VOLUME);
   randomSeed(esp_random());
