@@ -89,6 +89,8 @@ const uint32_t FALLBACK_SHOW = 60000;  // ms, falls BUSY nicht angeschlossen
 const uint32_t MAX_SHOW     = 120000;  // ms, Show endet spätestens hier
 const uint32_t COOLDOWN     = 20000;   // ms
 const uint32_t EFFECT_TIME  = 8000;    // ms pro Effekt
+const uint32_t PIR_WARMUP   = 60000;   // ms nach dem Einschalten: Bewegungsmelder ignorieren
+const uint32_t PIR_STEADY   = 300;     // ms, so lange muss "Bewegung" anliegen
 
 // ---------- Globale Variablen ----------
 HardwareSerial dfSerial(2);
@@ -249,8 +251,17 @@ bool buttonPressed() {
   return false;
 }
 
+// Bewegungsmelder: in der Aufwärmzeit ignorieren, Störspitzen ausfiltern
+bool motion() {
+  static uint32_t highSince = 0;
+  if (digitalRead(PIR_PIN) == LOW) { highSince = 0; return false; }
+  if (highSince == 0) highSince = millis();
+  if (millis() < PIR_WARMUP) return false;
+  return millis() - highSince >= PIR_STEADY;
+}
+
 bool triggered() {
-  return digitalRead(PIR_PIN) == HIGH || buttonPressed();
+  return motion() || buttonPressed();
 }
 
 // Ist die Show vorbei?
