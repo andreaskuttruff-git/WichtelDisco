@@ -43,18 +43,16 @@
       BS170 : Drain - Gate - Source
       2N7000: Source - Gate - Drain      (Achtung, umgekehrt!)
 
-  DFPlayer Mini (mono, läuft an 3,3 V, dann passen alle Pegel zum ESP32)
-    VCC  -> 3V3
+  DFPlayer Mini (mono, an 5 V; an 3,3 V bricht die Spannung beim Abspielen ein
+  und der USB-Chip des ESP32-Boards hängt sich auf)
+    VCC  -> 5V
     GND  -> GND
-    TX   -> GPIO 16 (RX2)
+    TX   -> GPIO 16 (RX2) über 1 kΩ
     RX   -> GPIO 17 (TX2) über 1 kΩ
-    BUSY -> GPIO 19
+    BUSY -> GPIO 19 über 1 kΩ
     Elko 100 µF direkt an VCC/GND (Minus an GND) als Puffer
     SPK1 / SPK2 -> beide Lautsprecher PARALLEL (Plus an Plus, Minus an Minus)
     DAC_L / DAC_R bleiben frei
-
-    Zu leise? Dann VCC an 5V und je 1 kΩ in die Leitungen
-    TX -> GPIO 16 und BUSY -> GPIO 19 (Schutz für den ESP32).
 
   PIR HC-SR501
     VCC -> 5V,  GND -> GND,  OUT -> GPIO 35
@@ -82,7 +80,7 @@ enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/recht
 
 // ---------- Einstellungen ----------
 const uint8_t  NUM_TRACKS   = 13;      // Anzahl MP3s im Ordner /mp3
-const uint8_t  VOLUME       = 20;      // 0–30
+const uint8_t  VOLUME       = 24;      // 0–30
 const uint16_t BPM          = 120;     // Takt der Lichteffekte
 const uint8_t  MAX_LEVEL    = 255;     // maximale Helligkeit 0–255
 const uint8_t  IDLE_LEVEL   = 40;      // Helligkeit im Ruhemodus
@@ -279,6 +277,17 @@ void setup() {
   if (player.begin(dfSerial)) {
     Serial.println(F("DFPlayer bereit."));
   } else {
+    // Diagnose: vielleicht sind TX und RX vertauscht gesteckt
+    dfSerial.end();
+    dfSerial.begin(9600, SERIAL_8N1, DF_TX, DF_RX);
+    delay(500);
+    if (player.begin(dfSerial)) {
+      Serial.println(F("DFPlayer antwortet nur mit VERTAUSCHTEN Leitungen: TX/RX umstecken!"));
+    } else {
+      dfSerial.end();
+      dfSerial.begin(9600, SERIAL_8N1, DF_RX, DF_TX);
+      Serial.println(F("DFPlayer antwortet auch vertauscht nicht."));
+    }
     // Viele Nachbauten antworten nicht korrekt, spielen aber trotzdem.
     Serial.println(F("DFPlayer antwortet nicht - versuche es trotzdem."));
   }
@@ -291,7 +300,21 @@ void setup() {
   Serial.printf("Zuletzt gespielt: Lied %u\n", lastTrack);
 }
 
+// Diagnose: meldet jede Änderung an Bewegungsmelder, BOOT-Taste und BUSY
+void logInputs() {
+  static int8_t lastPir = -1, lastBtn = -1, lastBusy = -1, lastState = -1;
+  int8_t pir = digitalRead(PIR_PIN), btn = digitalRead(BUTTON_PIN), busy = digitalRead(BUSY_PIN);
+  if (pir != lastPir || btn != lastBtn || busy != lastBusy || state != lastState) {
+    static const char *names[] = { "Warten", "Show", "Pause" };
+    Serial.printf("[%lu s] Bewegung=%s  BOOT=%s  BUSY=%s  Zustand=%s\n",
+                  millis() / 1000, pir ? "ja" : "nein", btn ? "los" : "GEDRUECKT",
+                  busy ? "still" : "SPIELT", names[state]);
+    lastPir = pir; lastBtn = btn; lastBusy = busy; lastState = state;
+  }
+}
+
 void loop() {
+  logInputs();
   switch (state) {
     case IDLE:
       fxIdle();

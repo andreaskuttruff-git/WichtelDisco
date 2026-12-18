@@ -23,7 +23,7 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | Micro-Lichterkette 2 m / 20 LEDs (Batteriekästchen abgeschnitten) | 6 |
 | MOSFET 2N7000 | 6 |
 | Widerstände 68 Ω / 220 Ω / 10 kΩ | je 6 |
-| Widerstand 1 kΩ | 1 |
+| Widerstand 1 kΩ | 3 |
 | Elko 100 µF (Puffer am DFPlayer) | 1 |
 | Netzteil 5 V / 2 A | 1 |
 | Mini-Spiegelkugel (nur aufgehängt) | 1 |
@@ -44,16 +44,18 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | Gerüst, Ring 4 (Kette 4) | 32 |
 | Tanzfläche links (Kette 5) | 33 |
 | Tanzfläche rechts (Kette 6) | 23 |
-| DFPlayer TX → ESP32 RX2 | 16 |
+| DFPlayer TX → ESP32 RX2 (über 1 kΩ) | 16 |
 | ESP32 TX2 → DFPlayer RX (über 1 kΩ) | 17 |
-| DFPlayer BUSY | 19 |
+| DFPlayer BUSY (über 1 kΩ) | 19 |
 | PIR OUT | 35 |
 | Test-Taste (BOOT) | 0 |
 
-**DFPlayer:** VCC an 3V3 (dann passen alle Pegel zum ESP32). Einen Elko 100 µF direkt an
+**DFPlayer:** VCC an 5V. An 3V3 bricht die Spannung beim Abspielen ein, dann antwortet der
+DFPlayer nicht und der USB-Chip des ESP32-Boards hängt sich auf. Die 1-kΩ-Widerstände in TX,
+RX und BUSY schützen die 3,3-V-Eingänge des ESP32. Einen Elko 100 µF direkt an
 VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen des
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
-Ist es zu leise: VCC an 5V und je 1 kΩ in die Leitungen TX → GPIO 16 und BUSY → GPIO 19.
+Lautstärke: `VOLUME` im Sketch (0–30, eingestellt 24).
 
 ## Kettenführung am Würfel
 
