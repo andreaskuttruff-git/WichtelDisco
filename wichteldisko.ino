@@ -80,7 +80,7 @@ enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/recht
 
 // ---------- Einstellungen ----------
 const uint8_t  NUM_TRACKS   = 13;      // Anzahl MP3s im Ordner /mp3
-const uint8_t  VOLUME       = 24;      // 0–30
+const uint8_t  VOLUME       = 26;      // 0–30
 const uint16_t BPM          = 120;     // Takt der Lichteffekte
 const uint8_t  MAX_LEVEL    = 255;     // maximale Helligkeit 0–255
 const uint8_t  IDLE_LEVEL   = 40;      // Helligkeit im Ruhemodus

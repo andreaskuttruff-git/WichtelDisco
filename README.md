@@ -57,7 +57,7 @@ USB-Chip des ESP32-Boards hängt sich auf. An vollen 5 V wird der DFPlayer spür
 RX und BUSY schützen die 3,3-V-Eingänge des ESP32. Einen Elko 100 µF direkt an
 VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen des
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
-Lautstärke: `VOLUME` im Sketch (0–30, eingestellt 24).
+Lautstärke: `VOLUME` im Sketch (0–30, eingestellt 26).
 
 ## Kettenführung am Würfel
 
