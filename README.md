@@ -46,14 +46,14 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | Tanzfläche rechts (Kette 6) | 23 |
 | DFPlayer TX → ESP32 RX2 | 16 |
 | ESP32 TX2 → DFPlayer RX (über 1 kΩ) | 17 |
-| DFPlayer BUSY | 34 |
+| DFPlayer BUSY | 19 |
 | PIR OUT | 35 |
 | Test-Taste (BOOT) | 0 |
 
 **DFPlayer:** VCC an 3V3 (dann passen alle Pegel zum ESP32). Einen Elko 100 µF direkt an
 VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen des
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
-Ist es zu leise: VCC an 5V und je 1 kΩ in die Leitungen TX → GPIO 16 und BUSY → GPIO 34.
+Ist es zu leise: VCC an 5V und je 1 kΩ in die Leitungen TX → GPIO 16 und BUSY → GPIO 19.
 
 ## Kettenführung am Würfel
 

@@ -48,13 +48,13 @@
     GND  -> GND
     TX   -> GPIO 16 (RX2)
     RX   -> GPIO 17 (TX2) über 1 kΩ
-    BUSY -> GPIO 34
+    BUSY -> GPIO 19
     Elko 100 µF direkt an VCC/GND (Minus an GND) als Puffer
     SPK1 / SPK2 -> beide Lautsprecher PARALLEL (Plus an Plus, Minus an Minus)
     DAC_L / DAC_R bleiben frei
 
     Zu leise? Dann VCC an 5V und je 1 kΩ in die Leitungen
-    TX -> GPIO 16 und BUSY -> GPIO 34 (Schutz für den ESP32).
+    TX -> GPIO 16 und BUSY -> GPIO 19 (Schutz für den ESP32).
 
   PIR HC-SR501
     VCC -> 5V,  GND -> GND,  OUT -> GPIO 35
@@ -76,7 +76,7 @@ enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/recht
 
 #define DF_RX       16   // <- TX vom DFPlayer
 #define DF_TX       17   // -> RX vom DFPlayer (über 1 kΩ)
-#define BUSY_PIN    34   // LOW = Lied läuft
+#define BUSY_PIN    19   // LOW = Lied läuft
 #define PIR_PIN     35
 #define BUTTON_PIN  0    // BOOT-Taste
 
@@ -266,7 +266,7 @@ void setup() {
   WiFi.mode(WIFI_OFF);   // WLAN wird nicht gebraucht
 
   pinMode(PIR_PIN, INPUT);
-  pinMode(BUSY_PIN, INPUT);
+  pinMode(BUSY_PIN, INPUT_PULLUP);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
 
   for (uint8_t i = 0; i < NUM_CH; i++) {
