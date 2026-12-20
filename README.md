@@ -36,6 +36,19 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 
 ![Ein Lichterketten-Kanal](docs/schaltplan-kanal.svg)
 
+### Treiberplatine
+
+Sechs Kanaltreiber (je 2N7000, 220 Ω, 10 kΩ, 47 Ω) auf Lochraster.
+Links die Steckleiste zum ESP32 (Steuerleitungen + GND), oben die
+2 × 6 Stiftleiste für die steckbaren Lichterketten. Der Stecker ist
+kodiert (ein Pfosten gezogen), damit man ihn nicht verdreht aufsteckt.
+
+![Treiberplatine bestückt](docs/fotos/treiber-bestueckt.jpg)
+
+Lötseite (gespiegelt): oben die +5-V-Schiene, unten der Massedraht.
+
+![Treiberplatine Lötseite](docs/fotos/treiber-loetseite.jpg)
+
 ## Pinbelegung
 
 | Funktion | GPIO |
