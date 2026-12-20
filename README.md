@@ -23,7 +23,7 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 | PIR-Bewegungsmelder HC-SR501 | 1 |
 | Micro-Lichterkette 2 m / 20 LEDs (Batteriekästchen abgeschnitten) | 6 |
 | MOSFET 2N7000 | 6 |
-| Widerstände 68 Ω / 220 Ω / 10 kΩ | je 6 |
+| Widerstände 47 Ω / 220 Ω / 10 kΩ | je 6 |
 | Widerstand 1 kΩ | 3 |
 | Elko 100 µF (Puffer am DFPlayer) | 1 |
 | Diode 1N4007 (DFPlayer-Versorgung) | 1 |

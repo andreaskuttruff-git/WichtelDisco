@@ -81,7 +81,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <g class="o">
 <rect x="510" y="440" width="130" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
 <text class="t" x="575" y="463" text-anchor="middle">6 Lichterketten</text>
-<text class="s" x="575" y="483" text-anchor="middle">je 68 Ω an 5 V</text>
+<text class="s" x="575" y="483" text-anchor="middle">je 47 Ω, 5 V</text>
 </g>
 <text class="s" x="340" y="530" text-anchor="middle">Alle GND verbinden. Das Netzteil versorgt ESP32 (Pin 5V), PIR und Lichterketten.</text>
 <text class="s" x="340" y="550" text-anchor="middle">Elko 100 µF direkt an VCC und GND des DFPlayers (Minus an GND), Diode: Ring zum DFPlayer.</text>

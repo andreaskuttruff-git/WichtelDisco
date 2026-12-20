@@ -37,7 +37,7 @@
     GPIO   -> 220 Ω -> Gate MOSFET (BS170 oder 2N7000)
     Gate   -> 10 kΩ -> GND
     Source -> GND
-    Drain  -> 68 Ω -> Minus-Draht der Kette
+    Drain  -> 47 Ω -> Minus-Draht der Kette
     Plus-Draht der Kette -> +5V
     (Reihenfolge Kette/Widerstand ist egal, so sitzt alles auf der Platine)
 

@@ -17,7 +17,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="s" x="432" y="84">Lichterkette (+ oben)</text>
 <line class="w" x1="410" y1="90" x2="410" y2="130"/>
 <rect class="w" x="404" y="130" width="12" height="40"/>
-<text class="s" x="426" y="154">68 Ω</text>
+<text class="s" x="426" y="154">47 Ω</text>
 <line class="w" x1="410" y1="170" x2="410" y2="215"/>
 <text class="s" x="418" y="208">D</text>
 <rect x="370" y="215" width="80" height="80" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
@@ -48,8 +48,8 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="s" x="490" y="269">Beine unten: S · G · D</text>
 <text class="s" x="490" y="287">vorher mit Multimeter prüfen</text>
 <text class="t" x="490" y="130">Helligkeit</text>
-<text class="s" x="490" y="151">68 Ω ≈ 25–30 mA pro Kette</text>
-<text class="s" x="490" y="169">zu dunkel: 47 Ω (min. 33 Ω)</text>
+<text class="s" x="490" y="151">47 Ω ≈ 35–40 mA pro Kette</text>
+<text class="s" x="490" y="169">zu hell: MAX_LEVEL im Sketch senken</text>
 <text class="s" x="490" y="187">Widerstand und 2N7000 auf der</text>
 <text class="s" x="490" y="205">Platine, Kette steckbar (+ / −)</text>
 <text class="t" x="490" y="310">6× aufbauen</text>
