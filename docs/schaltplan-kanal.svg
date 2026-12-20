@@ -12,13 +12,13 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <g transform="translate(0,50)">
 <text class="t" x="410" y="36" text-anchor="middle">+5 V Netzteil</text>
 <line class="w" x1="410" y1="45" x2="410" y2="70"/>
-<rect class="w" x="404" y="70" width="12" height="40"/>
-<text class="s" x="426" y="94">68 Ω</text>
-<line class="w" x1="410" y1="110" x2="410" y2="125"/>
-<polygon points="398,125 422,125 410,145" fill="none" stroke="#5F5E5A" stroke-width="1.2"/>
-<line class="w" x1="398" y1="145" x2="422" y2="145"/>
-<text class="s" x="432" y="139">Lichterkette (+ oben)</text>
-<line class="w" x1="410" y1="145" x2="410" y2="215"/>
+<polygon points="398,70 422,70 410,90" fill="none" stroke="#5F5E5A" stroke-width="1.2"/>
+<line class="w" x1="398" y1="90" x2="422" y2="90"/>
+<text class="s" x="432" y="84">Lichterkette (+ oben)</text>
+<line class="w" x1="410" y1="90" x2="410" y2="130"/>
+<rect class="w" x="404" y="130" width="12" height="40"/>
+<text class="s" x="426" y="154">68 Ω</text>
+<line class="w" x1="410" y1="170" x2="410" y2="215"/>
 <text class="s" x="418" y="208">D</text>
 <rect x="370" y="215" width="80" height="80" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text class="t" x="410" y="260" text-anchor="middle" style="fill:#3C3489">2N7000</text>
@@ -47,9 +47,11 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#2C2C2A}
 <text class="s" x="490" y="251">flache Seite zu dir,</text>
 <text class="s" x="490" y="269">Beine unten: S · G · D</text>
 <text class="s" x="490" y="287">vorher mit Multimeter prüfen</text>
-<text class="t" x="490" y="70">Helligkeit</text>
-<text class="s" x="490" y="91">68 Ω ≈ 25–30 mA pro Kette</text>
-<text class="s" x="490" y="109">zu dunkel: 47 Ω (min. 33 Ω)</text>
+<text class="t" x="490" y="130">Helligkeit</text>
+<text class="s" x="490" y="151">68 Ω ≈ 25–30 mA pro Kette</text>
+<text class="s" x="490" y="169">zu dunkel: 47 Ω (min. 33 Ω)</text>
+<text class="s" x="490" y="187">Widerstand und 2N7000 auf der</text>
+<text class="s" x="490" y="205">Platine, Kette steckbar (+ / −)</text>
 <text class="t" x="490" y="310">6× aufbauen</text>
 <text class="s" x="490" y="331">GPIO 25, 26, 27</text>
 <text class="s" x="490" y="349">GPIO 32, 33, 23</text>
