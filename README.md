@@ -25,6 +25,9 @@ im Browser **http://192.168.4.1** öffnen. Die Seite bietet:
 - **Stopp**
 - **Leiser / Lauter** – höchstens 26, wird gespeichert und gilt auch nach dem Ausschalten
 - **Bewegungsmelder an/aus** – zum Beispiel aus, bis die Familie wirklich kommt
+- **Licht** – jeden Ring (1–4) und beide Tanzflächen einzeln an- und ausschalten,
+  dazu „Alle an“, „Alle aus“ und „Automatik“ (zurück zu den Lichteffekten).
+  Startet eine Show (Knopf, Bewegungsmelder oder BOOT), laufen wieder die Effekte.
 - **Lied wählen** – Knöpfe 1 bis 13
 
 Solange das Handy mit dem Disko-WLAN verbunden ist, hat es über WLAN kein Internet.

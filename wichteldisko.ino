@@ -110,6 +110,8 @@ Preferences prefs;
 uint8_t lastTrack = 0;       // zuletzt gespieltes Lied (0 = noch keins)
 uint8_t volume = VOLUME;     // aktuelle Lautstärke, per Handy änderbar
 bool pirEnabled = true;      // Bewegungsmelder per Handy abschaltbar
+bool manual = false;         // Licht von Hand (Handy) statt Effekte
+uint8_t manualMask = 0;      // Bit 0..5 = Kanal an
 WebServer server(80);
 
 enum State { IDLE, SHOW, PAUSE };
@@ -236,6 +238,7 @@ uint8_t pickTrack() {
 
 void startShow(uint8_t track = 0) {   // 0 = zufälliges Lied
   state = SHOW;
+  manual = false;                     // Show bringt immer die Lichteffekte zurück
   stateStart = effectStart = millis();
   effect = 0;
   busySeen = false;
@@ -351,8 +354,9 @@ void setup() {
 
 void sendStatus() {
   char buf[96];
-  snprintf(buf, sizeof(buf), "{\"state\":%d,\"track\":%u,\"vol\":%u,\"pir\":%s}",
-           state, lastTrack, (volume * 100 + MAX_VOLUME / 2) / MAX_VOLUME, pirEnabled ? "true" : "false");
+  snprintf(buf, sizeof(buf), "{\"state\":%d,\"track\":%u,\"vol\":%u,\"pir\":%s,\"man\":%s,\"mask\":%u}",
+           state, lastTrack, (volume * 100 + MAX_VOLUME / 2) / MAX_VOLUME, pirEnabled ? "true" : "false",
+           manual ? "true" : "false", manualMask);
   server.send(200, "application/json", buf);
 }
 
@@ -371,6 +375,14 @@ void handleCmd() {
     prefs.putUChar("vol", volume);   // bleibt auch nach dem Ausschalten
   }
   else if (c == "pir") pirEnabled = !pirEnabled;
+  else if (c == "light") {               // einzelne Kette umschalten
+    int ch = server.arg("t").toInt();
+    if (!manual) { manual = true; manualMask = 0; }
+    if (ch >= 0 && ch < NUM_CH) manualMask ^= (1 << ch);
+  }
+  else if (c == "allon")  { manual = true; manualMask = (1 << NUM_CH) - 1; }
+  else if (c == "alloff") { manual = true; manualMask = 0; }
+  else if (c == "auto")   manual = false;
   if (c != "status") Serial.printf("Handy: %s\n", c.c_str());
   sendStatus();
 }
@@ -408,7 +420,7 @@ void loop() {
   logInputs();
   switch (state) {
     case IDLE:
-      fxIdle();
+      if (!manual) fxIdle();
       if (triggered()) startShow();
       break;
 
@@ -417,7 +429,7 @@ void loop() {
         effect = (effect + 1) % NUM_EFFECTS;
         effectStart = millis();
       }
-      if (!strobe()) {
+      if (!manual && !strobe()) {
         switch (effect) {
           case 0: fxChase();     break;
           case 1: fxPulse();     break;
@@ -433,10 +445,12 @@ void loop() {
       break;
 
     case PAUSE:
-      for (uint8_t i = 0; i < NUM_CH; i++) setCh(i, level[i] > 2 ? level[i] - 2 : 0);
+      if (!manual) for (uint8_t i = 0; i < NUM_CH; i++) setCh(i, level[i] > 2 ? level[i] - 2 : 0);
       if (buttonPressed()) startShow();      // BOOT überspringt die Pause
       else if (millis() - stateStart > COOLDOWN) state = IDLE;
       break;
   }
+  if (manual)
+    for (uint8_t i = 0; i < NUM_CH; i++) setCh(i, (manualMask >> i) & 1 ? 255 : 0);
   delay(10);
 }

@@ -15,6 +15,11 @@ const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html>
  .row{display:flex;gap:10px}.row button{flex:1}
  .tracks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
  .tracks button{margin:0;padding:14px 0;font-size:1.1em;background:#3a2a5e}
+ .lights{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+ .lights button{margin:0;padding:14px 0;font-size:1.05em;background:#3a2a5e}
+ .lights button.on{background:#ffd75e;color:#1b1030}
+ .row.small button{padding:12px 0;font-size:1em}
+ h2{font-size:1.1em;font-weight:normal;margin:22px 0 4px;color:#ffd75e}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 530" style="width:100%;max-width:340px;display:block;margin:0 auto" role="img"><title>DJ Glitzerzipfel</title>
 <line x1="120" y1="20" x2="120" y2="76" stroke="#8a96a8" stroke-width="1.5"/>
@@ -92,7 +97,15 @@ const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html>
  <button onclick="c('volup')">Lauter</button>
 </div>
 <button id="pir" onclick="c('pir')">Bewegungsmelder</button>
-<p>Lied wählen</p>
+<h2>Licht</h2>
+<p id="lm" style="margin:0;color:#bbb">Automatik</p>
+<div class="lights" id="li"></div>
+<div class="row small">
+ <button onclick="c('allon')">Alle an</button>
+ <button onclick="c('alloff')">Alle aus</button>
+ <button class="grey" onclick="c('auto')">Automatik</button>
+</div>
+<h2>Lied wählen</h2>
 <div class="tracks" id="tr"></div>
 <script>
 const names=["Warten","Show","Pause"];
@@ -102,10 +115,16 @@ function show(s){
  const b=document.getElementById('pir');
  b.textContent='Bewegungsmelder: '+(s.pir?'AN':'AUS');
  b.className=s.pir?'':'grey';
+ document.getElementById('lm').textContent=s.man?'Von Hand':'Automatik (Effekte)';
+ lb.forEach((x,i)=>x.className=(s.man&&(s.mask>>i)&1)?'on':'');
 }
 function c(cmd,arg){
  fetch('/cmd?c='+cmd+(arg?'&t='+arg:'')).then(r=>r.json()).then(show).catch(()=>{});
 }
+const chn=['Ring 1','Ring 2','Ring 3','Ring 4','Boden links','Boden rechts'];
+const li=document.getElementById('li');
+const lb=chn.map((n,i)=>{const b=document.createElement('button');b.textContent=n;
+ b.onclick=()=>c('light',String(i));li.appendChild(b);return b;});
 const tr=document.getElementById('tr');
 for(let i=1;i<=%TRACKS%;i++){
  const b=document.createElement('button');b.textContent=i;b.onclick=()=>c('play',i);tr.appendChild(b);
