@@ -352,7 +352,7 @@ void setup() {
 void sendStatus() {
   char buf[96];
   snprintf(buf, sizeof(buf), "{\"state\":%d,\"track\":%u,\"vol\":%u,\"pir\":%s}",
-           state, lastTrack, volume, pirEnabled ? "true" : "false");
+           state, lastTrack, (volume * 100 + MAX_VOLUME / 2) / MAX_VOLUME, pirEnabled ? "true" : "false");
   server.send(200, "application/json", buf);
 }
 

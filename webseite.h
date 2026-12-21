@@ -32,7 +32,7 @@ const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html>
 const names=["Warten","Show","Pause"];
 function show(s){
  document.getElementById('st').textContent=
-  names[s.state]+(s.state==1?' – Lied '+s.track:'')+' · Lautstärke '+s.vol;
+  names[s.state]+(s.state==1?' – Lied '+s.track:'')+' · Lautstärke '+s.vol+' %';
  const b=document.getElementById('pir');
  b.textContent='Bewegungsmelder: '+(s.pir?'AN':'AUS');
  b.className=s.pir?'':'grey';
