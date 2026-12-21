@@ -39,9 +39,17 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 ### Treiberplatine
 
 Sechs Kanaltreiber (je 2N7000, 220 Ω, 10 kΩ, 47 Ω) auf Lochraster.
-Links die Steckleiste zum ESP32 (Steuerleitungen + GND), oben die
-2 × 6 Stiftleiste für die steckbaren Lichterketten. Der Stecker ist
-kodiert (ein Pfosten gezogen), damit man ihn nicht verdreht aufsteckt.
+Oben die 2 × 6 Stiftleiste für die steckbaren Lichterketten, links die
+Steckleiste zum ESP32 (Flachbandkabel):
+
+| Reihe | Signal |
+|---|---|
+| H | +5 V |
+| dazwischen | die sechs Steuerleitungen (GPIO 25, 26, 27, 32, 33, 23) |
+| P | GND |
+
+Der Stecker ist kodiert (ein Pfosten gezogen, Buchse blind gesteckt),
+damit man ihn nicht verdreht aufsteckt.
 
 ![Treiberplatine bestückt](docs/fotos/treiber-bestueckt.jpg)
 
@@ -139,3 +147,10 @@ Zum Einstellen der Empfindlichkeit (Sx-Poti) zeigt `tests/pir-test/pir-anzeige.p
 den Zustand groß am Bildschirm (grün = Bewegung, grau = ruhig) und piept bei jeder
 Auslösung, so hört man auch von der Tür aus, ab wo der Sensor reagiert:
 `python tests/pir-test/pir-anzeige.py COM4` (braucht `pyserial`, der Test-Sketch muss laufen).
+
+## Kanaltest Treiberplatine
+
+`tests/kanal-test/` schaltet die sechs Ketten nacheinander einzeln ein (je 3 s),
+danach alle zusammen. Das serielle Protokoll (115200 Baud) sagt, welche Kette
+gerade leuchten sollte. Flashen mit `pio run -t upload` in diesem Ordner,
+danach im Hauptordner die Disko wieder aufspielen.
