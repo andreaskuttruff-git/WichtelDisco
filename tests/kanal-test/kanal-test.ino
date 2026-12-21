@@ -11,7 +11,7 @@
 
 // 1 = Durchgangstest: alle Ketten zusammen 1 s an, 1 s aus
 // 0 = Kanaltest: Ketten nacheinander einzeln
-#define ALLE_BLINKEN 1
+#define ALLE_BLINKEN 0
 
 const uint8_t CH_PINS[6] = {25, 26, 27, 32, 33, 23};
 const char *CH_NAME[6] = {
