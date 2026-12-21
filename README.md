@@ -34,6 +34,14 @@ Solange das Handy mit dem Disko-WLAN verbunden ist, hat es über WLAN kein Inter
 Manche Handys fragen deshalb, ob sie verbunden bleiben sollen: mit Ja bestätigen.
 Die Seite selbst steht in `webseite.h`.
 
+<p align="center"><img src="docs/fotos/handy-seite.jpg" alt="Handy-Seite der WichtelDisko" width="300"></p>
+
+Video vom ersten Ringtest über die Handy-Seite: [docs/fotos/ringtest.mp4](docs/fotos/ringtest.mp4)
+
+Im seriellen Protokoll steht, wenn sich ein Handy verbindet („Handy mit WLAN verbunden.“)
+und wenn die Seite aufgerufen wird. Öffnet sich die Seite nicht: mobile Daten am Handy
+ausschalten und genau `http://192.168.4.1` eintippen.
+
 ## Hardware
 
 | Teil | Anzahl |

@@ -390,7 +390,13 @@ void handleCmd() {
 void startWeb() {
   WiFi.mode(WIFI_AP);
   WiFi.softAP(WIFI_NAME, WIFI_PASS);
+  WiFi.onEvent([](WiFiEvent_t e, WiFiEventInfo_t) {
+    if (e == ARDUINO_EVENT_WIFI_AP_STACONNECTED) Serial.println(F("Handy mit WLAN verbunden."));
+    if (e == ARDUINO_EVENT_WIFI_AP_STAIPASSIGNED) Serial.println(F("Handy hat IP-Adresse bekommen."));
+    if (e == ARDUINO_EVENT_WIFI_AP_STADISCONNECTED) Serial.println(F("Handy getrennt."));
+  });
   server.on("/", []() {
+    Serial.println(F("Seite angefragt."));
     String page = FPSTR(PAGE);
     page.replace("%TRACKS%", String(NUM_TRACKS));
     server.send(200, "text/html", page);
