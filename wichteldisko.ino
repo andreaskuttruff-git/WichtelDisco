@@ -88,6 +88,7 @@ enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/recht
 // ---------- Einstellungen ----------
 const uint8_t  NUM_TRACKS   = 13;      // Anzahl MP3s im Ordner /mp3
 const uint8_t  VOLUME       = 26;      // 0–30, Startwert (danach gilt der am Handy eingestellte)
+const uint8_t  MAX_VOLUME   = 26;      // lauter geht es auch per Handy nicht
 const uint16_t BPM          = 120;     // Takt der Lichteffekte
 const uint8_t  MAX_LEVEL    = 255;     // maximale Helligkeit 0–255
 const uint8_t  IDLE_LEVEL   = 40;      // Helligkeit im Ruhemodus
@@ -337,7 +338,7 @@ void setup() {
   prefs.begin("disko", false);
   lastTrack = prefs.getUChar("last", 0);
   volume = prefs.getUChar("vol", VOLUME);   // vom Handy eingestellte Lautstärke
-  if (volume > 30) volume = VOLUME;
+  if (volume > MAX_VOLUME) volume = MAX_VOLUME;
   player.volume(volume);
   randomSeed(esp_random());
   Serial.printf("Zuletzt gespielt: Lied %u, Lautstärke %u\n", lastTrack, volume);
@@ -364,7 +365,7 @@ void handleCmd() {
   }
   else if (c == "stop") { if (state == SHOW) stopShow(); }
   else if (c == "volup" || c == "voldown") {
-    if (c == "volup" && volume < 30) volume++;
+    if (c == "volup" && volume < MAX_VOLUME) volume++;
     if (c == "voldown" && volume > 0) volume--;
     player.volume(volume);
     prefs.putUChar("vol", volume);   // bleibt auch nach dem Ausschalten
