@@ -87,7 +87,7 @@ enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/recht
 
 // ---------- Einstellungen ----------
 const uint8_t  NUM_TRACKS   = 13;      // Anzahl MP3s im Ordner /mp3
-const uint8_t  VOLUME       = 26;      // 0–30
+const uint8_t  VOLUME       = 26;      // 0–30, Startwert (danach gilt der am Handy eingestellte)
 const uint16_t BPM          = 120;     // Takt der Lichteffekte
 const uint8_t  MAX_LEVEL    = 255;     // maximale Helligkeit 0–255
 const uint8_t  IDLE_LEVEL   = 40;      // Helligkeit im Ruhemodus
@@ -333,12 +333,14 @@ void setup() {
   // bleibt die Bibliothek sonst beim zweiten Befehl in einer Endlosschleife hängen.
   player.begin(dfSerial, false, false);
   delay(200);
-  player.volume(volume);
-  randomSeed(esp_random());
 
   prefs.begin("disko", false);
   lastTrack = prefs.getUChar("last", 0);
-  Serial.printf("Zuletzt gespielt: Lied %u\n", lastTrack);
+  volume = prefs.getUChar("vol", VOLUME);   // vom Handy eingestellte Lautstärke
+  if (volume > 30) volume = VOLUME;
+  player.volume(volume);
+  randomSeed(esp_random());
+  Serial.printf("Zuletzt gespielt: Lied %u, Lautstärke %u\n", lastTrack, volume);
 
   startWeb();
 }
@@ -361,8 +363,12 @@ void handleCmd() {
     if (t >= 1 && t <= NUM_TRACKS) startShow(t);
   }
   else if (c == "stop") { if (state == SHOW) stopShow(); }
-  else if (c == "volup")   { if (volume < 30) player.volume(++volume); }
-  else if (c == "voldown") { if (volume > 0)  player.volume(--volume); }
+  else if (c == "volup" || c == "voldown") {
+    if (c == "volup" && volume < 30) volume++;
+    if (c == "voldown" && volume > 0) volume--;
+    player.volume(volume);
+    prefs.putUChar("vol", volume);   // bleibt auch nach dem Ausschalten
+  }
   else if (c == "pir") pirEnabled = !pirEnabled;
   if (c != "status") Serial.printf("Handy: %s\n", c.c_str());
   sendStatus();

@@ -21,7 +21,7 @@ im Browser **http://192.168.4.1** öffnen. Die Seite bietet:
 
 - **Disko! / Nächstes Lied** – startet sofort ein zufälliges Lied
 - **Stopp**
-- **Leiser / Lauter** (gilt bis zum nächsten Ausschalten)
+- **Leiser / Lauter** – wird gespeichert und gilt auch nach dem Ausschalten
 - **Bewegungsmelder an/aus** – zum Beispiel aus, bis die Familie wirklich kommt
 - **Lied wählen** – Knöpfe 1 bis 13
 
@@ -95,7 +95,7 @@ USB-Chip des ESP32-Boards hängt sich auf. An vollen 5 V wird der DFPlayer spür
 RX und BUSY schützen die 3,3-V-Eingänge des ESP32. Einen Elko 100 µF direkt an
 VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen des
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
-Lautstärke: `VOLUME` im Sketch (0–30, eingestellt 26).
+Lautstärke: Startwert `VOLUME` im Sketch (0–30, eingestellt 26). Am Handy geänderte Lautstärke wird gespeichert und gilt danach.
 
 ## Kettenführung am Würfel
 
