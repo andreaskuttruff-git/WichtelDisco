@@ -36,6 +36,10 @@ Die Seite selbst steht in `webseite.h`.
 
 <p align="center"><img src="docs/fotos/handy-seite.jpg" alt="Handy-Seite der WichtelDisko" width="300"></p>
 
+**QR-Karte zum Ausdrucken:** [docs/qr-karte.html](docs/qr-karte.html) im Browser öffnen und
+drucken (A6 quer). Der linke Code verbindet das Handy mit dem Disko-WLAN, der rechte öffnet
+die Seite. Erzeugt mit `tools/qr-karte.py`.
+
 Video vom ersten Ringtest über die Handy-Seite: [docs/fotos/ringtest.mp4](docs/fotos/ringtest.mp4)
 
 Im seriellen Protokoll steht, wenn sich ein Handy verbindet („Handy mit WLAN verbunden.“)
