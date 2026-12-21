@@ -13,6 +13,22 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 3. **Ende:** Die Show endet mit dem Lied (BUSY-Pin des DFPlayers), spätestens nach 2 min.
 4. **Pause:** 20 s Sperrzeit, dann wieder Ruhe.
 
+## Handy-Steuerung
+
+Die Disko macht ein eigenes WLAN auf: **WichtelDisko**, Passwort `snorre2026`
+(änderbar oben im Sketch, `WIFI_NAME` / `WIFI_PASS`). Handy damit verbinden und
+im Browser **http://192.168.4.1** öffnen. Die Seite bietet:
+
+- **Disko! / Nächstes Lied** – startet sofort ein zufälliges Lied
+- **Stopp**
+- **Leiser / Lauter** (gilt bis zum nächsten Ausschalten)
+- **Bewegungsmelder an/aus** – zum Beispiel aus, bis die Familie wirklich kommt
+- **Lied wählen** – Knöpfe 1 bis 13
+
+Solange das Handy mit dem Disko-WLAN verbunden ist, hat es über WLAN kein Internet.
+Manche Handys fragen deshalb, ob sie verbunden bleiben sollen: mit Ja bestätigen.
+Die Seite selbst steht in `webseite.h`.
+
 ## Hardware
 
 | Teil | Anzahl |

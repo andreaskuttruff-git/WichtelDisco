@@ -10,6 +10,9 @@
                 endet mit dem Lied (BUSY-Pin), spätestens nach MAX_SHOW
     Pause    -> 20 s Sperrzeit, dann wieder Ruhe
     BOOT     -> in Show oder Pause: sofort nächstes Lied
+    Handy    -> WLAN "WichtelDisko" verbinden, im Browser 192.168.4.1 öffnen:
+                Start/nächstes Lied, Lied wählen, Stopp, Lautstärke,
+                Bewegungsmelder an/aus
 
   Arduino IDE:
     Board-Paket "esp32" von Espressif (Version 3.x)
@@ -67,6 +70,8 @@
 
 #include <DFRobotDFPlayerMini.h>
 #include <WiFi.h>
+#include <WebServer.h>
+#include "webseite.h"   // Handy-Seite
 #include <Preferences.h>   // merkt sich das letzte Lied, auch nach Stromausfall
 
 // ---------- Pins ----------
@@ -93,11 +98,18 @@ const uint32_t EFFECT_TIME  = 8000;    // ms pro Effekt
 const uint32_t PIR_WARMUP   = 60000;   // ms nach dem Einschalten: Bewegungsmelder ignorieren
 const uint32_t PIR_STEADY   = 300;     // ms, so lange muss "Bewegung" anliegen
 
+// Handy-Steuerung: eigenes WLAN der Disko, Seite unter http://192.168.4.1
+const char *WIFI_NAME = "WichtelDisko";
+const char *WIFI_PASS = "snorre2026";  // mindestens 8 Zeichen
+
 // ---------- Globale Variablen ----------
 HardwareSerial dfSerial(2);
 DFRobotDFPlayerMini player;
 Preferences prefs;
 uint8_t lastTrack = 0;       // zuletzt gespieltes Lied (0 = noch keins)
+uint8_t volume = VOLUME;     // aktuelle Lautstärke, per Handy änderbar
+bool pirEnabled = true;      // Bewegungsmelder per Handy abschaltbar
+WebServer server(80);
 
 enum State { IDLE, SHOW, PAUSE };
 State state = IDLE;
@@ -221,13 +233,14 @@ uint8_t pickTrack() {
   return t;
 }
 
-void startShow() {
+void startShow(uint8_t track = 0) {   // 0 = zufälliges Lied
   state = SHOW;
   stateStart = effectStart = millis();
   effect = 0;
   busySeen = false;
   busyHighSince = 0;
-  uint8_t track = pickTrack();
+  if (track == 0) track = pickTrack();
+  else { lastTrack = track; prefs.putUChar("last", track); }
   player.playMp3Folder(track);
   Serial.printf("Disko an! Lied %u\n", track);
 }
@@ -255,7 +268,7 @@ bool buttonPressed() {
 // Bewegungsmelder: in der Aufwärmzeit ignorieren, Störspitzen ausfiltern
 bool motion() {
   static uint32_t highSince = 0;
-  if (digitalRead(PIR_PIN) == LOW) { highSince = 0; return false; }
+  if (!pirEnabled || digitalRead(PIR_PIN) == LOW) { highSince = 0; return false; }
   if (highSince == 0) highSince = millis();
   if (millis() < PIR_WARMUP) return false;
   return millis() - highSince >= PIR_STEADY;
@@ -287,7 +300,6 @@ bool showOver() {
 
 void setup() {
   Serial.begin(115200);
-  WiFi.mode(WIFI_OFF);   // WLAN wird nicht gebraucht
 
   pinMode(PIR_PIN, INPUT_PULLDOWN);   // ohne Sensor: sicher "keine Bewegung"
   pinMode(BUSY_PIN, INPUT_PULLUP);
@@ -321,12 +333,54 @@ void setup() {
   // bleibt die Bibliothek sonst beim zweiten Befehl in einer Endlosschleife hängen.
   player.begin(dfSerial, false, false);
   delay(200);
-  player.volume(VOLUME);
+  player.volume(volume);
   randomSeed(esp_random());
 
   prefs.begin("disko", false);
   lastTrack = prefs.getUChar("last", 0);
   Serial.printf("Zuletzt gespielt: Lied %u\n", lastTrack);
+
+  startWeb();
+}
+
+// ---------- Handy-Steuerung ----------
+// Die Seite selbst steht in webseite.h
+
+void sendStatus() {
+  char buf[96];
+  snprintf(buf, sizeof(buf), "{\"state\":%d,\"track\":%u,\"vol\":%u,\"pir\":%s}",
+           state, lastTrack, volume, pirEnabled ? "true" : "false");
+  server.send(200, "application/json", buf);
+}
+
+void handleCmd() {
+  String c = server.arg("c");
+  if (c == "next") startShow();
+  else if (c == "play") {
+    int t = server.arg("t").toInt();
+    if (t >= 1 && t <= NUM_TRACKS) startShow(t);
+  }
+  else if (c == "stop") { if (state == SHOW) stopShow(); }
+  else if (c == "volup")   { if (volume < 30) player.volume(++volume); }
+  else if (c == "voldown") { if (volume > 0)  player.volume(--volume); }
+  else if (c == "pir") pirEnabled = !pirEnabled;
+  if (c != "status") Serial.printf("Handy: %s\n", c.c_str());
+  sendStatus();
+}
+
+void startWeb() {
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(WIFI_NAME, WIFI_PASS);
+  server.on("/", []() {
+    String page = FPSTR(PAGE);
+    page.replace("%TRACKS%", String(NUM_TRACKS));
+    server.send(200, "text/html", page);
+  });
+  server.on("/cmd", handleCmd);
+  server.onNotFound([]() { server.sendHeader("Location", "/"); server.send(302); });
+  server.begin();
+  Serial.printf("WLAN \"%s\" offen, Seite: http://%s\n", WIFI_NAME,
+                WiFi.softAPIP().toString().c_str());
 }
 
 // Diagnose: meldet jede Änderung an Bewegungsmelder, BOOT-Taste und BUSY
@@ -343,6 +397,7 @@ void logInputs() {
 }
 
 void loop() {
+  server.handleClient();
   logInputs();
   switch (state) {
     case IDLE:
