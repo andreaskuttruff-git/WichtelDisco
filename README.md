@@ -1,5 +1,7 @@
 # WichtelDisco
 
+<p align="center"><img src="docs/dj-glitzerzipfel.svg" alt="DJ Glitzerzipfel" width="340"></p>
+
 Eine Mini-Disko für Wichtel: ein Holzwürfel (30 cm) mit Lichterketten, Spiegelkugel
 und leuchtender Tanzfläche. Kommt jemand vorbei, startet ein Bewegungsmelder die Show:
 Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
