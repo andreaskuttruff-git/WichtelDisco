@@ -8,9 +8,11 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 
 <p align="center"><img src="docs/fotos/wichteldisko.jpg" alt="Die fertige WichtelDisko: Holzwürfel mit Lichterketten, Spiegelkugeln und Tanzfläche" width="480"></p>
 
-**Video der Show im Dunkeln** (knapp 1 min, ohne Ton, aufs Bild klicken):
+**Video der Show im Dunkeln** (knapp 1 min, aufs Bild klicken):
 
 <p align="center"><a href="docs/fotos/show.mp4"><img src="docs/fotos/show.jpg" alt="WichtelDisko in Aktion: bunte Lichterketten und leuchtende Tanzfläche" width="320"></a></p>
+
+<p align="center"><em>Das Video ist aus urheberrechtlichen Gründen ohne Ton. In echt läuft dazu natürlich Disko-Musik.</em></p>
 
 ## Ablauf
 
