@@ -8,7 +8,7 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 
 <p align="center"><img src="docs/fotos/wichteldisko.jpg" alt="Die fertige WichtelDisko: Holzwürfel mit Lichterketten, Spiegelkugeln und Tanzfläche" width="480"></p>
 
-**Video der Show im Dunkeln** (knapp 1 min, aufs Bild klicken):
+**Video der Show im Dunkeln** (knapp 1 min, ohne Ton, aufs Bild klicken):
 
 <p align="center"><a href="docs/fotos/show.mp4"><img src="docs/fotos/show.jpg" alt="WichtelDisko in Aktion: bunte Lichterketten und leuchtende Tanzfläche" width="320"></a></p>
 
@@ -46,7 +46,7 @@ Die Seite selbst steht in `webseite.h`.
 drucken (A6 quer). Der linke Code verbindet das Handy mit dem Disko-WLAN, der rechte öffnet
 die Seite. Erzeugt mit `tools/qr-karte.py`.
 
-Video vom ersten Ringtest über die Handy-Seite: [docs/fotos/ringtest.mp4](docs/fotos/ringtest.mp4)
+Video vom ersten Ringtest über die Handy-Seite (ohne Ton): [docs/fotos/ringtest.mp4](docs/fotos/ringtest.mp4)
 
 Im seriellen Protokoll steht, wenn sich ein Handy verbindet („Handy mit WLAN verbunden.“)
 und wenn die Seite aufgerufen wird. Öffnet sich die Seite nicht: mobile Daten am Handy
@@ -140,8 +140,6 @@ VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen de
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
 Lautstärke: Startwert `VOLUME` im Sketch (0–30, eingestellt 26). Am Handy geänderte Lautstärke wird gespeichert und gilt danach. Höchstwert `MAX_VOLUME` = 26, lauter geht es auch per Handy nicht.
 
-<p align="center"><img src="docs/fotos/modul-dfplayer.jpg" alt="Anschlüsse des DFPlayer Mini mit Pin-Tabelle" width="520"></p>
-
 | Pin am DFPlayer | Verbunden mit |
 |---|---|
 | VCC | 5V über Diode 1N4007 (Ring zum DFPlayer) |
@@ -155,8 +153,6 @@ Alle anderen Pins bleiben frei. Test ohne ESP32: IO_2 kurz mit GND verbinden, da
 der Player das nächste Lied.
 
 ### Bewegungsmelder HC-SR501
-
-<p align="center"><img src="docs/fotos/modul-hc-sr501.jpg" alt="Anschlüsse und Einstellregler des HC-SR501" width="520"></p>
 
 | Am Modul | Verbindung / Einstellung |
 |---|---|
