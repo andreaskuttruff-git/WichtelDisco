@@ -112,13 +112,44 @@ Lötseite (gespiegelt): oben die +5-V-Schiene, unten der Massedraht.
 | PIR OUT | 13 |
 | Test-Taste (BOOT) | 0 |
 
-**DFPlayer:** VCC über eine Diode 1N4007 an 5V (Ring zum DFPlayer), das ergibt etwa 4 V.
+### DFPlayer Mini
+
+VCC über eine Diode 1N4007 an 5V (Ring zum DFPlayer), das ergibt etwa 4 V.
 An 3V3 bricht die Spannung beim Abspielen ein, dann antwortet der DFPlayer nicht und der
 USB-Chip des ESP32-Boards hängt sich auf. An vollen 5 V wird der DFPlayer spürbar warm. Die 1-kΩ-Widerstände in TX,
 RX und BUSY schützen die 3,3-V-Eingänge des ESP32. Einen Elko 100 µF direkt an
 VCC und GND des DFPlayers stecken (Minus an GND): Er puffert die Stromspitzen des
 Lautsprecher-Verstärkers, sonst kann es knacken oder der ESP32 neu starten.
 Lautstärke: Startwert `VOLUME` im Sketch (0–30, eingestellt 26). Am Handy geänderte Lautstärke wird gespeichert und gilt danach. Höchstwert `MAX_VOLUME` = 26, lauter geht es auch per Handy nicht.
+
+<p align="center"><img src="docs/fotos/modul-dfplayer.jpg" alt="Anschlüsse des DFPlayer Mini mit Pin-Tabelle" width="520"></p>
+
+| Pin am DFPlayer | Verbunden mit |
+|---|---|
+| VCC | 5V über Diode 1N4007 (Ring zum DFPlayer) |
+| GND | GND |
+| RX | GPIO 17 über 1 kΩ |
+| TX | GPIO 16 über 1 kΩ |
+| BUSY | GPIO 19 über 1 kΩ (LOW = Lied läuft) |
+| SPK_1 / SPK_2 | Lautsprecher 8 Ω |
+
+Alle anderen Pins bleiben frei. Test ohne ESP32: IO_2 kurz mit GND verbinden, dann spielt
+der Player das nächste Lied.
+
+### Bewegungsmelder HC-SR501
+
+<p align="center"><img src="docs/fotos/modul-hc-sr501.jpg" alt="Anschlüsse und Einstellregler des HC-SR501" width="520"></p>
+
+| Am Modul | Verbindung / Einstellung |
+|---|---|
+| Power (4,5–20 V) | 5V |
+| Digital OUT | GPIO 13 |
+| Ground | GND |
+| Delay Time Adjust | Minimum (ca. 3 s) |
+| Sensitivity Adjust | fast Maximum (ca. 7 m), danach ein Stück zurückgedreht |
+
+Nach dem Einschalten braucht der Sensor bis zu 1 min Aufwärmzeit, so lange ignoriert ihn der
+Sketch. Er reagiert am besten auf Bewegungen quer zum Sensor und sieht nicht durch Glas.
 
 ## Kettenführung am Würfel
 
