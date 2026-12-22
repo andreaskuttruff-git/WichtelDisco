@@ -240,3 +240,7 @@ Auslösung, so hört man auch von der Tür aus, ab wo der Sensor reagiert:
 danach alle zusammen. Das serielle Protokoll (115200 Baud) sagt, welche Kette
 gerade leuchten sollte. Flashen mit `pio run -t upload` in diesem Ordner,
 danach im Hauptordner die Disko wieder aufspielen.
+
+## Lizenz
+
+[MIT](LICENSE): Nachbauen, verändern und weitergeben ist erlaubt, der Lizenztext muss dabei bleiben.
