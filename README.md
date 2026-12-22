@@ -6,6 +6,8 @@ Eine Mini-Disko für Wichtel: ein Holzwürfel (30 cm) mit Lichterketten, Spiegel
 und leuchtender Tanzfläche. Kommt jemand vorbei, startet ein Bewegungsmelder die Show:
 Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 
+<p align="center"><img src="docs/fotos/wichteldisko.jpg" alt="Die fertige WichtelDisko: Holzwürfel mit Lichterketten, Spiegelkugeln und Tanzfläche" width="480"></p>
+
 ## Ablauf
 
 1. **Ruhe:** Die Lichterketten glimmen und atmen leise.
