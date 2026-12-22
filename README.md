@@ -8,9 +8,11 @@ Ein Disko-Lied läuft, und die Lichterketten blinken im Takt.
 
 <p align="center"><img src="docs/fotos/wichteldisko.jpg" alt="Die fertige WichtelDisko: Holzwürfel mit Lichterketten, Spiegelkugeln und Tanzfläche" width="480"></p>
 
+**Projektseite mit Videos:** https://andreaskuttruff-git.github.io/WichtelDisco/
+
 **Video der Show im Dunkeln** (knapp 1 min, aufs Bild klicken):
 
-<p align="center"><a href="docs/fotos/show.mp4"><img src="docs/fotos/show.jpg" alt="WichtelDisko in Aktion: bunte Lichterketten und leuchtende Tanzfläche" width="320"></a></p>
+<p align="center"><a href="https://andreaskuttruff-git.github.io/WichtelDisco/"><img src="docs/fotos/show.jpg" alt="WichtelDisko in Aktion: bunte Lichterketten und leuchtende Tanzfläche" width="320"></a></p>
 
 <p align="center"><em>Das Video ist aus urheberrechtlichen Gründen ohne Ton. In echt läuft dazu natürlich Disko-Musik.</em></p>
 
@@ -53,7 +55,7 @@ mit 100 % („Tatsächliche Größe“) drucken und am Rand ausschneiden. Darunt
 Rückseiten mit DJ Glitzerzipfel zum Einschweißen, Rücken an Rücken. Erzeugt mit
 `tools/qr-karten-klein.py`, danach die HTML-Datei im Browser als PDF speichern.
 
-Video vom ersten Ringtest über die Handy-Seite (ohne Ton): [docs/fotos/ringtest.mp4](docs/fotos/ringtest.mp4)
+Video vom ersten Ringtest über die Handy-Seite (ohne Ton): [auf der Projektseite](https://andreaskuttruff-git.github.io/WichtelDisco/)
 
 Im seriellen Protokoll steht, wenn sich ein Handy verbindet („Handy mit WLAN verbunden.“)
 und wenn die Seite aufgerufen wird. Öffnet sich die Seite nicht: mobile Daten am Handy
