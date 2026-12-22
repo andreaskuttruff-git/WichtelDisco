@@ -96,6 +96,24 @@ Lötseite (gespiegelt): oben die +5-V-Schiene, unten der Massedraht.
 
 ![Treiberplatine Lötseite](docs/fotos/treiber-loetseite.jpg)
 
+### Einbau im Sockel
+
+Die Tanzfläche lässt sich hochklappen, darunter sitzt die Elektronik auf der Bodenplatte.
+Von links nach rechts: Treiberplatine, ESP32 und DFPlayer Mini mit SD-Karte. Die
+gelb-grünen Leitungen führen zu den beiden Lichterketten in der Tanzfläche. Den Strom
+liefert das USB-Kabel am ESP32, eine Schlaufe mit Kabelbinder dient als Zugentlastung.
+
+<p align="center"><img src="docs/fotos/einbau-sockel.jpg" alt="Hochgeklappte Tanzfläche mit Elektronik auf der Bodenplatte" width="420"></p>
+
+Der ESP32 auf seiner Trägerplatine: links das Flachbandkabel zur Treiberplatine und der
+Stecker mit GPIO 13 (Bewegungsmelder), rechts die drei 1-kΩ-Widerstände zum DFPlayer.
+
+<p align="center"><img src="docs/fotos/einbau-esp32.jpg" alt="ESP32 auf der Trägerplatine mit Steckverbindern" width="480"></p>
+
+Alle drei Platinen von der Seite, vorne der DFPlayer Mini mit SD-Karte:
+
+<p align="center"><img src="docs/fotos/einbau-platinen.jpg" alt="DFPlayer, ESP32 und Treiberplatine im Sockel" width="480"></p>
+
 ## Pinbelegung
 
 | Funktion | GPIO |
