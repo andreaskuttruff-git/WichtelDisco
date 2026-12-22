@@ -48,6 +48,10 @@ Die Seite selbst steht in `webseite.h`.
 drucken (A6 quer). Der linke Code verbindet das Handy mit dem Disko-WLAN, der rechte öffnet
 die Seite. Erzeugt mit `tools/qr-karte.py`.
 
+**Zwei kleine Karten, je 5 × 5 cm:** [docs/qr-karten-5x5.pdf](docs/qr-karten-5x5.pdf) auf A4
+mit 100 % („Tatsächliche Größe“) drucken und am Rand ausschneiden. Erzeugt mit
+`tools/qr-karten-klein.py`, danach die HTML-Datei im Browser als PDF speichern.
+
 Video vom ersten Ringtest über die Handy-Seite (ohne Ton): [docs/fotos/ringtest.mp4](docs/fotos/ringtest.mp4)
 
 Im seriellen Protokoll steht, wenn sich ein Handy verbindet („Handy mit WLAN verbunden.“)
