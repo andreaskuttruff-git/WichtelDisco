@@ -363,8 +363,10 @@ void setup() {
   volume = prefs.getUChar("vol", VOLUME);   // vom Handy eingestellte Lautstärke
   if (volume > MAX_VOLUME) volume = MAX_VOLUME;
   player.volume(volume);
+  pirEnabled = prefs.getBool("pir", true);
   randomSeed(esp_random());
-  Serial.printf("Zuletzt gespielt: Lied %u, Lautstärke %u\n", lastTrack, volume);
+  Serial.printf("Zuletzt gespielt: Lied %u, Lautstärke %u, Bewegungsmelder %s\n",
+                lastTrack, volume, pirEnabled ? "AN" : "AUS");
 
   startWeb();
 }
@@ -394,7 +396,10 @@ void handleCmd() {
     player.volume(volume);
     prefs.putUChar("vol", volume);   // bleibt auch nach dem Ausschalten
   }
-  else if (c == "pir") pirEnabled = !pirEnabled;
+  else if (c == "pir") {
+    pirEnabled = !pirEnabled;
+    prefs.putBool("pir", pirEnabled);   // bleibt auch nach dem Ausstecken
+  }
   else if (c == "light") {               // einzelne Kette umschalten
     int ch = server.arg("t").toInt();
     if (!manual) { manual = true; manualMask = 0; }

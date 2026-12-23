@@ -34,7 +34,8 @@ im Browser **http://192.168.4.1** öffnen. Die Seite bietet:
 - **Disko! / Nächstes Lied** – startet sofort ein zufälliges Lied
 - **Stopp**
 - **Leiser / Lauter** – höchstens 26, wird gespeichert und gilt auch nach dem Ausschalten
-- **Bewegungsmelder an/aus** – zum Beispiel aus, bis die Familie wirklich kommt
+- **Bewegungsmelder an/aus** – zum Beispiel für eine Tanzpause. Wird gespeichert und gilt auch
+  nach dem Ausstecken, also bei Bedarf wieder einschalten
 - **Licht** – jeden Ring (1–4) und beide Tanzflächen einzeln an- und ausschalten,
   dazu „Alle an“, „Alle aus“ und „Automatik“ (zurück zu den Lichteffekten).
   Startet eine Show (Knopf, Bewegungsmelder oder BOOT), laufen wieder die Effekte.
