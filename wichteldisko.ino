@@ -86,7 +86,8 @@ enum { G1 = 0, G2, G3, G4, FL, FR };   // Gerüst-Ringe 1–4, Floor links/recht
 #define BUTTON_PIN  0    // BOOT-Taste
 
 // ---------- Einstellungen ----------
-const uint8_t  NUM_TRACKS   = 13;      // Anzahl MP3s im Ordner /mp3
+const uint8_t  FALLBACK_TRACKS = 13;   // Anzahl Lieder, falls der DFPlayer sie nicht meldet
+const uint8_t  MAX_TRACKS   = 99;      // höhere Meldungen gelten als Fehler
 const uint8_t  VOLUME       = 26;      // 0–30, Startwert (danach gilt der am Handy eingestellte)
 const uint8_t  MAX_VOLUME   = 26;      // lauter geht es auch per Handy nicht
 const uint16_t BPM          = 120;     // Takt der Lichteffekte
@@ -108,6 +109,7 @@ HardwareSerial dfSerial(2);
 DFRobotDFPlayerMini player;
 Preferences prefs;
 uint8_t lastTrack = 0;       // zuletzt gespieltes Lied (0 = noch keins)
+uint8_t numTracks = FALLBACK_TRACKS;  // wird beim Start vom DFPlayer abgefragt
 uint8_t volume = VOLUME;     // aktuelle Lautstärke, per Handy änderbar
 bool pirEnabled = true;      // Bewegungsmelder per Handy abschaltbar
 bool manual = false;         // Licht von Hand (Handy) statt Effekte
@@ -228,8 +230,8 @@ void fxIdle() {
 // Zufälliges Lied, aber nie dasselbe wie beim letzten Mal
 uint8_t pickTrack() {
   uint8_t t = 1;
-  if (NUM_TRACKS > 1) {
-    do { t = random(1, NUM_TRACKS + 1); } while (t == lastTrack);
+  if (numTracks > 1) {
+    do { t = random(1, numTracks + 1); } while (t == lastTrack);
   }
   lastTrack = t;
   prefs.putUChar("last", t);   // im Flash speichern
@@ -302,6 +304,23 @@ bool showOver() {
   return t > FALLBACK_SHOW;
 }
 
+// Fragt den DFPlayer, wie viele MP3s auf der SD-Karte sind. Gilt nur, wenn zwei
+// Antworten hintereinander gleich und plausibel sind, sonst bleibt es beim Fallback.
+void readTrackCount() {
+  int last = -1;
+  for (uint8_t i = 0; i < 4; i++) {
+    int n = player.readFileCounts();
+    if (n >= 1 && n <= MAX_TRACKS && n == last) {
+      numTracks = n;
+      Serial.printf("DFPlayer meldet %d Lieder.\n", n);
+      return;
+    }
+    last = n;
+    delay(100);
+  }
+  Serial.printf("Liedanzahl nicht lesbar (letzte Antwort %d), nehme die ersten %u.\n", last, numTracks);
+}
+
 void setup() {
   Serial.begin(115200);
 
@@ -337,6 +356,7 @@ void setup() {
   // bleibt die Bibliothek sonst beim zweiten Befehl in einer Endlosschleife hängen.
   player.begin(dfSerial, false, false);
   delay(200);
+  readTrackCount();
 
   prefs.begin("disko", false);
   lastTrack = prefs.getUChar("last", 0);
@@ -365,7 +385,7 @@ void handleCmd() {
   if (c == "next") startShow();
   else if (c == "play") {
     int t = server.arg("t").toInt();
-    if (t >= 1 && t <= NUM_TRACKS) startShow(t);
+    if (t >= 1 && t <= numTracks) startShow(t);
   }
   else if (c == "stop") { if (state == SHOW) stopShow(); }
   else if (c == "volup" || c == "voldown") {
@@ -398,7 +418,7 @@ void startWeb() {
   server.on("/", []() {
     Serial.println(F("Seite angefragt."));
     String page = FPSTR(PAGE);
-    page.replace("%TRACKS%", String(NUM_TRACKS));
+    page.replace("%TRACKS%", String(numTracks));
     server.send(200, "text/html", page);
   });
   server.on("/cmd", handleCmd);

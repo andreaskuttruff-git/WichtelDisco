@@ -38,7 +38,7 @@ im Browser **http://192.168.4.1** öffnen. Die Seite bietet:
 - **Licht** – jeden Ring (1–4) und beide Tanzflächen einzeln an- und ausschalten,
   dazu „Alle an“, „Alle aus“ und „Automatik“ (zurück zu den Lichteffekten).
   Startet eine Show (Knopf, Bewegungsmelder oder BOOT), laufen wieder die Effekte.
-- **Lied wählen** – Knöpfe 1 bis 13
+- **Lied wählen** – ein Knopf für jedes Lied auf der SD-Karte
 
 Solange das Handy mit dem Disko-WLAN verbunden ist, hat es über WLAN kein Internet.
 Manche Handys fragen deshalb, ob sie verbunden bleiben sollen: mit Ja bestätigen.
@@ -211,7 +211,11 @@ Butterbrotpapier zum Streuen und die transparente Platte.
 
 Die MP3s liegen auf der SD-Karte als `/mp3/0001.mp3`, `/mp3/0002.mp3` … (nicht im Repository).
 Jedes Lied ist auf 75 s gekürzt, ein- und ausgeblendet und in der Lautstärke angeglichen
-(mono, 128 kbps). `NUM_TRACKS` im Sketch muss zur Anzahl der Dateien passen.
+(mono, 128 kbps). Die Anzahl der Lieder meldet der
+DFPlayer beim Einschalten, neue Lieder also einfach fortlaufend nummeriert auf die Karte
+kopieren (bis `0099.mp3`, ohne Lücken) und die Disko neu einschalten. Meldet der Player
+nichts, gelten die ersten 13 (`FALLBACK_TRACKS` im Sketch). Er zählt alle MP3s auf der
+Karte, deshalb gehören dort keine anderen MP3s hin.
 
 ## Bauen und Flashen
 
