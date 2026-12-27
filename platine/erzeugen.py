@@ -162,6 +162,18 @@ dateien = {f"{N}.GTL": gerber(cu[1], "Copper,L1,Top"), f"{N}.GBL": gerber(cu[0],
 with zipfile.ZipFile(hier / "wichteldisko-gerber.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for n, t in dateien.items(): z.writestr(n, t)
 
+# Zweite Fassung für Aisler: eigene Dateinamen, Bohrdaten in Zoll mit 2:4 Stellen
+def bohrdatei_zoll(auswahl, funktion):
+    z = ["M48", ";FILE_FORMAT=2:4", f"; #@! TF.FileFunction,{funktion}", "INCH,TZ"] + [f"T{i + 1}C{g / 25.4:.4f}" for i, g in enumerate(auswahl)] + ["%", "G90", "G05"]
+    for i, g in enumerate(auswahl): z += [f"T{i + 1}"] + [f"X{x / 25.4:.4f}Y{(H - y) / 25.4:.4f}" for x, y, d in ab if d == g]
+    return "\n".join(z + ["M30", ""])
+aisler = {f"{N}.{neu}.ger": dateien[f"{N}.{alt}"] for alt, neu in (("GTL", "toplayer"), ("GBL", "bottomlayer"), ("GTS", "topsoldermask"),
+          ("GBS", "bottomsoldermask"), ("GTO", "topsilkscreen"), ("GKO", "boardoutline"))}
+aisler[f"{N}.drills_pth.xln"] = bohrdatei_zoll([g for g in groessen if g < 3], "Plated,1,2,PTH")
+aisler[f"{N}.holes_npth.xln"] = bohrdatei_zoll([g for g in groessen if g >= 3], "NonPlated,1,2,NPTH")
+with zipfile.ZipFile(hier / "wichteldisko-aisler.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for n, t in aisler.items(): z.writestr(n, t)
+
 # ---------- PDF ----------
 def zeichne(ax, geo, farbe, alpha=1.0, z=1):
     for q in teile_von(geo):

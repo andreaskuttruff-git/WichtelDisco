@@ -117,8 +117,9 @@ Bewegungsmelder und zwei Lautsprecher. Die Pinbelegung ist dieselbe wie beim Loc
 ![Bestückungsplan der Platine, noch nicht umgesetzt und geprüft](platine/platine-vorschau.png)
 
 - [platine-druckvorlage.pdf](platine/platine-druckvorlage.pdf): Bestückungsplan, Stückliste und Papier-Anprobe 1:1
-- [wichteldisko-gerber.zip](platine/wichteldisko-gerber.zip): Gerber- und Bohrdaten für den Hersteller
-- `platine/layout.py` und `platine/erzeugen.py`: erzeugen beides
+- [wichteldisko-gerber.zip](platine/wichteldisko-gerber.zip): Gerber- und Bohrdaten für den Hersteller (z. B. JLCPCB, PCBWay)
+- [wichteldisko-aisler.zip](platine/wichteldisko-aisler.zip): dieselben Daten mit den Dateinamen und Bohrdaten, die Aisler verlangt
+- `platine/layout.py` und `platine/erzeugen.py`: erzeugen diese Dateien
   (`pip install numpy shapely matplotlib`, dann `python erzeugen.py`)
 
 Vor dem Bestellen Seite 2 der PDF auf 100 % drucken und die Module durchstecken. Für den ESP32 gibt
