@@ -91,13 +91,14 @@ const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html>
 <circle cx="490" cy="480" r="4" fill="#7b3fe4"/>
 </svg>
 <p id="st">...</p>
-<button class="big" onclick="c('next')">Disko! / Nächstes Lied</button>
+<button class="big" id="di" onclick="c('next')">Disko! / Nächstes Lied</button>
 <button class="grey" onclick="c('stop')">Stopp</button>
 <div class="row">
  <button onclick="c('voldown')">Leiser</button>
  <button onclick="c('volup')">Lauter</button>
 </div>
 <button id="pir" onclick="c('pir')">Bewegungsmelder</button>
+<button id="au" onclick="c('aussen')">Musik von außen</button>
 <h2>Licht</h2>
 <p id="lm" style="margin:0;color:#bbb">Automatik</p>
 <div class="row small">
@@ -118,12 +119,17 @@ const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html>
 const names=["Warten","Show","Pause"];
 function show(s){
  document.getElementById('st').textContent=
-  names[s.state]+(s.state==1?' – Lied '+s.track:'')+' · Lautstärke '+s.vol+' %';
+  (s.aussen?['Warten auf Musik von außen','Lichtshow zu Musik von außen','Pause'][s.state]:
+   names[s.state]+(s.state==1?' – Lied '+s.track:''))+' · Lautstärke '+s.vol+' %';
  const b=document.getElementById('pir');
  b.textContent='Bewegungsmelder: '+(s.pir?'AN':'AUS');
  b.className=s.pir?'':'grey';
+ const a=document.getElementById('au');a.className=s.aussen?'':'grey';
+ document.getElementById('di').textContent=!s.aussen?'Disko! / Nächstes Lied':s.state==1?'Nächster Effekt':'Licht jetzt starten';
+ a.textContent='Musik von außen (Mikrofon): '+(s.aussen?'AN':'AUS');
  document.getElementById('lm').textContent='Helligkeit '+s.hell+' % · '+
-  (s.licht==0?'Automatik':s.licht==1?fxn[s.fx]:s.farbe=='000000'?'aus':'feste Farbe');
+  (s.licht==0?'Automatik':s.licht==1?fxn[s.fx]:s.farbe=='000000'?'aus':'feste Farbe')+
+  (s.state!=1||s.licht==2?'':s.tempo<0?' · fester Takt':s.tempo?' · Takt '+s.tempo:' · nach Bass');
  const v=document.getElementById('vo');v.disabled=s.stark;v.className=s.stark||s.voll?'':'grey';
  v.textContent=s.stark?'Netzteil 3 A erkannt: volles Licht':s.voll?'Mehr Licht freigegeben (Netzteil ab 2 A)':'Licht gedrosselt (PC?) – freigeben';
  lb.forEach((x,i)=>x.className=(s.licht==1&&s.fx==i)?'on':'');

@@ -23,10 +23,14 @@ Das Projekt im Hauptordner bleibt davon unberührt.
 | Steckverbinder 3-polig, mindestens 2 A (z. B. JST-SM, am Strip oft schon dran) | 1 |
 | USB-C-Netzteil 5 V / 3 A mit C-auf-C-Kabel (mit weniger Licht auch USB-A, 5 V / 2 A) | 1 |
 | Diode 1N5401, 3 A (eine für den Strip, eine für den DFPlayer) | 2 |
+| *optional:* selbstrückstellende Sicherung (PTC), Haltestrom 1,6 A, z. B. RXEF160 | 1 |
 | Widerstand 330 Ω | 1 |
-| Widerstand 10 kΩ (CC-Messung) | 1 |
+| Widerstand 10 kΩ (CC-Messung und Tonmessung) | 2 |
+| Widerstand 100 kΩ (Tonmessung) | 2 |
+| Kondensator 1 µF und 100 nF, Keramik oder Folie (Tonmessung) | je 1 |
+| **Optional:** Mikrofonmodul MAX9814, Widerstand 10 kΩ, Kondensator 100 nF (Musik von außen) | je 1 |
 | Widerstand 1 kΩ | 3 |
-| Elko 1000 µF, mindestens 10 V (am Strip) | 1 |
+| Elko 1000 µF, mindestens 10 V, höchstens 10 mm Durchmesser (am Strip) | 1 |
 | Elko 100 µF (am DFPlayer) | 1 |
 
 ## Schaltplan
@@ -41,7 +45,7 @@ vorher ab und fließt nicht durch den ESP32.
 
 | Draht der Buchse | Nach |
 |---|---|
-| **V** (rot) | 1. roter Draht des USB-Kabels zum ESP32<br>2. über 1N5401 an **+5V** des Strips<br>3. über 1N5401 an VCC des DFPlayers |
+| **V** (rot) | 1. roter Draht des USB-Kabels zum ESP32<br>2. über die Sicherung (optional) und 1N5401 an **+5V** des Strips<br>3. über 1N5401 an VCC des DFPlayers |
 | **G** (schwarz) | schwarzer Draht des USB-Kabels, dazu GND von Strip, DFPlayer und Bewegungsmelder |
 | **D+** (blau) | **grüner** Draht des USB-Kabels |
 | **D−** (weiß) | weißer Draht des USB-Kabels |
@@ -54,12 +58,14 @@ vorher ab und fließt nicht durch den ESP32.
 
 | Pin | Nach |
 |---|---|
-| GPIO 18 | über 330 Ω an **DIN** des Strips |
+| GPIO 25 | über 330 Ω an **DIN** des Strips |
 | GPIO 17 | über 1 kΩ an RX des DFPlayers |
 | GPIO 16 | über 1 kΩ an TX des DFPlayers |
 | GPIO 19 | über 1 kΩ an BUSY des DFPlayers |
 | GPIO 13 | OUT des HC-SR501 |
 | GPIO 34 | über 10 kΩ an CC der Buchse |
+| GPIO 39 (Aufschrift „VN“) | Tonmessung, siehe unten |
+| GPIO 36 (Aufschrift „VP“) | Mikrofon (optional), siehe unten |
 | 5V | VCC des HC-SR501 |
 
 - **Dioden:** Der Ring zeigt immer zum Verbraucher, also weg von der Buchse. Die Drähte der 1N5401 sind
@@ -75,9 +81,66 @@ vorher ab und fließt nicht durch den ESP32.
 - **Strom:** Das Programm begrenzt den Strip rechnerisch auf höchstens 1200 mA, je nach Versorgung auch weniger. Die Diode
   1N5401 verträgt 3 A und hat damit reichlich Reserve. ESP32 und DFPlayer brauchen in
   Spitzen bis zu 1 A zusätzlich, zusammen also bis zu 2,2 A. Höher sollte der Wert nicht liegen.
+- **Sicherung (optional, empfohlen):** Eine PTC mit 1,6 A Haltestrom in der Plusleitung zum Strip, vor der
+  Diode. Sie schützt Drähte und Lötstellen bei einem Kurzschluss im Strip. Nach dem Auslösen das Netzteil
+  abziehen, Fehler beheben und abkühlen lassen. Sie wird dabei heiß, also Abstand zu Papier und Watte
+  halten. Alternativ eine Glassicherung 2 A träge mit Halter. Ohne Sicherung V direkt mit der Diode verbinden.
 - **Steckverbinder** in den drei Leitungen zum Strip (+5V, DIN, GND), damit er sich abziehen lässt.
   Nur stromlos stecken und abziehen. Der Elko sitzt direkt davor auf der Seite des ESP32.
 - **Leitungen** zum Strip etwa 0,5 mm², nicht über den ESP32 führen.
+
+### Tonmessung
+
+Damit das Licht der Musik folgt, misst der ESP32 den Ton am Pin **DAC_L** des DFPlayers mit:
+
+- DAC_L → 10 kΩ → 1 µF → GPIO 39 (VN)
+- GPIO 39 → 100 kΩ → 3V3 und GPIO 39 → 100 kΩ → GND (legt den Ruhewert in die Mitte)
+- GPIO 39 → 100 nF → GND (lässt nur den Bass durch)
+
+Die Lautsprecher bleiben an SPK_1 und SPK_2. Den Ton **nicht** dort abgreifen, das ist ein
+Brückenausgang. Leitungen kurz halten und nicht neben die Strip-Leitungen legen.
+Ohne diese Bauteile läuft das Licht im festen Takt.
+
+### Mikrofon (optional)
+
+Damit läuft die Lichtshow auch zu Musik aus einer anderen Quelle, zum Beispiel einem MP3-Player mit Box:
+
+- VDD des MAX9814 → 3V3 des ESP32 (nicht 5 V), GND → GND
+- OUT → 10 kΩ → GPIO 36 (VP), dazu GPIO 36 → 100 nF → GND
+- GAIN und AR bleiben frei
+
+Die Öffnung des Mikrofons zeigt aus dem Gehäuse. Die Reihenfolge der Anschlüsse ist je nach Modul verschieden,
+deshalb nach der Aufschrift verdrahten.
+
+### Platine (Entwurf)
+
+> ⚠️ **Noch nicht umgesetzt und geprüft.** Das Layout wurde nur am Rechner kontrolliert,
+> die Platine ist bisher weder gefertigt noch aufgebaut oder getestet. Nachbau auf eigenes Risiko.
+
+Zweiseitige Platine, 87,3 × 65 mm, für alle Bauteile aus dem Schaltplan.
+
+![Bestückungsplan der Strip-Platine, noch nicht umgesetzt und geprüft](platine/platine-vorschau.png)
+
+- [platine-druckvorlage.pdf](platine/platine-druckvorlage.pdf): Bestückungsplan, Stückliste und Papier-Anprobe 1:1
+- [wichteldisko-strip-gerber.zip](platine/wichteldisko-strip-gerber.zip): Daten für z. B. JLCPCB, PCBWay
+- [wichteldisko-strip-aisler.zip](platine/wichteldisko-strip-aisler.zip): dieselben Daten für Aisler
+- `platine/layout.py` und `platine/erzeugen.py`: erzeugen diese Dateien
+
+| Platz | Bedeutung |
+|---|---|
+| **F1 (optional)** | Sicherung PTC 1,6 A. **Ohne Sicherung eine Drahtbrücke einlöten** (mindestens 0,5 mm²), sonst bekommt der Strip keinen Strom. |
+| J5 | die fünf Drähte der USB-C-Buchse |
+| J6 | abgeschnittenes USB-Kabel, der Stecker kommt in den ESP32 |
+| J1 | 3-poliger Steckverbinder zum Strip |
+| J2 | Bewegungsmelder. Reihenfolge G, OUT, 5V beachten |
+| J3, J4 | Lautsprecher |
+| R7–R9, C3, C4 | Tonmessung. R7 und C3 (höchstens 7 mm hoch) liegen unter dem DFPlayer, deshalb zuerst einlöten und den DFPlayer auf Buchsenleisten setzen. |
+| J7, R10, C5 | Optionales Mikrofon. Reihenfolge an J7: 3V3, G, OUT. Ohne Mikrofon alle drei weglassen. |
+| R2 | 5,1 kΩ, weglassen, wenn er in der Buchse schon eingebaut ist |
+
+Für J5 und J1 die Drähte am besten direkt einlöten und mit Kabelbinder entlasten. Vor dem Bestellen
+Seite 2 der PDF auf 100 % drucken und alle Bauteile durchstecken. Für den ESP32 gibt es rechts zwei
+Lochreihen (22,86 und 25,4 mm Reihenabstand), bestückt wird nur die passende.
 
 ### PC oder Netzteil?
 
@@ -109,16 +172,43 @@ Danach in `effekte.h` die Zahl der LEDs eintragen, die wirklich angeschlossen si
 
 ## Lichteffekte
 
-1. **Regenbogen:** wandert über den ganzen Strip
-2. **Kometen:** drei Punkte mit Schweif laufen im Kreis
+1. **Regenbogen:** wandert über den ganzen Strip und wird auf jeden Schlag heller
+2. **Kometen:** drei Punkte mit Schweif laufen im Kreis, jeder Schlag wechselt die Farben
 3. **Puls:** alles blitzt im Takt, jeder Schlag in neuer Farbe
 4. **Wechsel:** Dreierblöcke tauschen auf jeden Schlag die Farbe
-5. **Welle:** weiche Lichtwellen laufen gegeneinander
-6. **Funkeln:** zufällige bunte Blitze
+5. **Welle:** weiche Lichtwellen laufen gegeneinander, lauter Bass macht sie heller
+6. **Funkeln:** zufällige bunte Blitze, auf jeden Schlag viele auf einmal
 7. **Bass:** Licht springt im Takt aus der Mitte nach außen
 
 Alle 8 s kommt der nächste Effekt, dazwischen ein kurzer weißer Blitz. In Ruhe atmet der Strip
-leise in warmem Licht. Der Takt ist fest eingestellt (`BPM` = 120), er folgt nicht der Musik.
+leise in warmem Licht.
+
+**Licht im Takt der Musik** (`musik.h`): Das Programm sucht im Bass nach dem Tempo (85 bis 170 Schläge
+pro Minute) und schwingt sich in wenigen Sekunden darauf ein. Bis dahin, und wenn kein klares Tempo zu finden
+ist, zählt jeder kräftige Bassschlag. Ist kein Ton messbar, gilt der feste Takt (`BPM` = 120). Die Handy-Seite
+zeigt während der Show „Takt 126“, „nach Bass“ oder „fester Takt“, der serielle Monitor alle 5 s Tempo und
+Pegel. Kommt das Licht hörbar zu früh oder zu spät, `VORLAUF` in `musik.h` ändern.
+
+Am Rechner mit 33 Disko-Liedern simuliert: Bei den meisten stimmt das erkannte Tempo, bei einzelnen
+mit unregelmäßigem Bass springt das Licht zwischen den Schlägen. Am echten Aufbau noch nicht geprüft.
+
+## Musik von außen
+
+Mit dem Mikrofon auf der Handy-Seite **„Musik von außen (Mikrofon)“** einschalten. Die Einstellung bleibt gespeichert.
+
+- Nach mindestens 6 s mit klarem Takt startet die Lichtshow von selbst. Etwa 8 s nachdem kein Takt mehr
+  erkannt wird, endet sie. Weil die Erkennung nachklingt, dauert beides ein paar Sekunden länger.
+- Findet das Programm keinen Takt, startet „Licht jetzt starten“ oder die BOOT-Taste das Licht für mindestens 3 Minuten.
+  Während der Show schalten beide zum nächsten Effekt.
+- „Stopp“ macht 20 s Pause. Danach startet das Licht wieder, wenn Musik läuft.
+- Der Bewegungsmelder startet in dieser Zeit kein Lied. Wer am Handy ein Lied auswählt, schaltet das Mikrofon wieder aus.
+- Einen gewählten Effekt oder eine feste Farbe behält die Lichtshow bei. „Automatik“ wechselt wieder durch.
+- Der DFPlayer darf fehlen.
+
+Das Programm hört nur auf den Bass. In der Simulation mit 33 Disko-Liedern startete das Licht bei 28 Liedern
+an einer Anlage, bei 26 an einer kleinen Box und nur bei 19 an einem Handylautsprecher. Eine von fünf Sprachproben und
+gleichmäßiges Poltern lösten es fälschlich aus. Strenger wird es mit `START` und `KLAR` in `mikrofon.h`.
+Mit einem echten Mikrofon ist das noch nicht geprüft.
 
 ## Handy-Steuerung
 
