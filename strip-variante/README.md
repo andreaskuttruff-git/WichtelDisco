@@ -134,6 +134,8 @@ Zweiseitige Platine, 87,3 × 65 mm, für alle Bauteile aus dem Schaltplan.
 | J1 | 3-poliger Steckverbinder zum Strip |
 | J2 | Bewegungsmelder. Reihenfolge G, OUT, 5V beachten |
 | J3, J4 | Lautsprecher |
+| C1, C2 | Elkos 100 µF und 1000 µF. Stehende (radiale) Bauform: + und – nebeneinander einstecken. Liegende (axiale) Bauform stehend einbauen: Plus nach unten ins Loch **+**, den Minus-Draht oben umbiegen und außen am Elko herunter ins Loch **– ax** (C1) oder **– axial** (C2) führen. Das andere Minus-Loch bleibt frei. C1 höchstens 8 mm, C2 höchstens 10 mm Durchmesser. |
+| C3, C4, C5 | Je drei Löcher für verschiedene Bauformen. Ein Draht kommt immer ins einzelne Signal-Loch (C3 links, C4 und C5 rechts), der andere in eines der beiden übrigen (diese zwei sind miteinander verbunden). Abstände: C4 und C5 2,5 oder 5 mm, C3 5 oder 10 mm. Axiale C4 und C5 stehend einbauen, einen axialen C3 flach hinlegen (höchstens 5 mm dick), weil darüber der DFPlayer sitzt. |
 | R7–R9, C3, C4 | Tonmessung. R7 und C3 (höchstens 7 mm hoch) liegen unter dem DFPlayer, deshalb zuerst einlöten und den DFPlayer auf Buchsenleisten setzen. |
 | J7, R10, C5 | Optionales Mikrofon. Reihenfolge an J7: 3V3, G, OUT. Ohne Mikrofon alle drei weglassen. |
 | R2 | 5,1 kΩ, weglassen, wenn er in der Buchse schon eingebaut ist |

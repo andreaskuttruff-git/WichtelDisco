@@ -43,6 +43,7 @@ for i, n in enumerate(J5[1:]): pad("J6", "V" if n == "VIN" else "G" if n == "GND
 pad("F1", 1, 8, 14.5, "VIN", d=2.2, drill=1.1); pad("F1", 2, 8, 12.5, "VF", d=2.2, drill=1.1)
 pad("D2", "A", 8, 10, "VF", d=3.0, drill=1.5); pad("D2", "K", 8, 4, "VSTRIP", d=3.0, drill=1.5)
 pad("C2", "+", 5, 2, "VSTRIP", d=2.0); pad("C2", "-", 3, 2, "GND", d=2.0)
+pad("C2", "-ax", 3, 4.5, "GND", d=2.0)     # für axialen Elko, stehend: oberer Draht (Minus) außen herunter
 for i, (p, n) in enumerate((("+5V","VSTRIP"),("DIN","DIN"),("GND","GND"))): pad("J1", p, 3, 7 + i, n)
 for ref, wert, c1, r1, c2, r2, a, b in (("R1","330",11,5,11,9,"DIN","IO25"), ("R2","5k1",2.5,16,2.5,12,"CC","GND"), ("R3","10k",4.5,15,4.5,11,"CC","IO34"),
                                         ("R8","100k",12.6,-1,12.6,3,"3V3","TON"), ("R9","100k",6.8,1.7,10.8,1.7,"GND","TON"), ("R10","10k",7,-1,11,-1,"MIC","MICE")):
@@ -59,12 +60,12 @@ for ref, c, r1, r2, a, b in (("R4", 25, 2, 6, "BUSY", "IO19"), ("R5", 27, 10, 14
     pad(ref, 1, c, r1, a); pad(ref, 2, c, r2, b); teile.append((ref, "1k", "R", (c, r1, c, r2)))
 # Tonmessung: DAC_L -> R7 -> C3 (unter dem DFPlayer) -> GPIO 39 (VN), dort R8/R9 und C4
 pad("R7", 1, 32, 5, "DACL"); pad("R7", 2, 28, 5, "TONA"); teile.append(("R7", "10k", "R", (28, 5, 32, 5)))
-pad("C3", "1", 29, 3.5, "TONA"); pad("C3", "2", 27, 3.5, "TON"); pad("C4", "1", 10.8, 2.7, "TON"); pad("C4", "2", 9.8, 2.7, "GND")
-pad("C5", "1", 11, .3, "MICE"); pad("C5", "2", 10, .3, "GND")          # optionales Mikrofon: J7 -> R10 -> GPIO 36 (VP)
+pad("C3", "1", 29, 3.5, "TONA"); pad("C3", "2", 27, 3.5, "TON"); pad("C3", "1ax", 31, 3.5, "TONA"); pad("C4", "1", 10.8, 2.7, "TON"); pad("C4", "2", 9.8, 2.7, "GND"); pad("C4", "2ax", 8.8, 2.7, "GND")
+pad("C5", "1", 11, .3, "MICE"); pad("C5", "2", 10, .3, "GND"); pad("C5", "2ax", 9, .3, "GND")          # optionales Mikrofon: J7 -> R10 -> GPIO 36 (VP)
 for i, (p, n) in enumerate((("3V3","3V3"),("GND","GND"),("OUT","MIC"))): pad("J7", p, 4 + i, -1, n)
-teile += [("C3", "1µF", "K", (27, 3.5, 29, 3.5)), ("C4", "100n", "K", (9.8, 2.7, 10.8, 2.7)), ("C5", "100n", "K", (10, .3, 11, .3))]
+teile += [("C3", "1µF", "K", (27, 3.5, 31, 3.5)), ("C4", "100n", "K", (8.8, 2.7, 10.8, 2.7)), ("C5", "100n", "K", (9, .3, 11, .3))]
 pad("D1", "A", 26, 17, "VIN", d=3.0, drill=1.5); pad("D1", "K", 32, 17, "VDF", d=3.0, drill=1.5)
-pad("C1", "+", 31, 13, "VDF"); pad("C1", "-", 32, 13, "GND")
+pad("C1", "+", 31, 13, "VDF"); pad("C1", "-", 32, 13, "GND"); pad("C1", "-ax", 32, 15, "GND")   # wie bei C2
 teile += [("D1", "1N5401", "D", (26, 17, 32, 17)), ("C1", "100µ", "C", (31.5, 13), 3.25)]
 for ref, c in (("J3", 27), ("J4", 30)): pad(ref, "1", c, 20, "SPK1"); pad(ref, "2", c + 1, 20, "SPK2")
 for c, p, n in ((10, "GND", "GND"), (11, "OUT", "PIR"), (12, "5V", "5V")): pad("J2", p, c, 18, n)
