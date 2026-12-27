@@ -39,7 +39,7 @@ def flaeche(ebene):
             s = kapsel(p.x, p.y, p.x + dx * (p.d / 2 + p.oval / 2 + .9), p.y + dy * (p.d / 2 + .9), STEG / 2)
             fremd = union([kapsel(*q.cap()) for q in pads if q.net != "GND" and abs(q.x-p.x) < 6 and abs(q.y-p.y) < 6] +
                           ([kapsel(*b[2:6], b[6] / 2) for b in L.bahnen] if ebene == 0 else []))
-            if s.distance(fremd) >= .45 and rand.buffer(-.8).contains(s) and not s.intersects(antenne): stege.append(s)
+            if (fremd.is_empty or s.distance(fremd) >= .45) and rand.buffer(-.8).contains(s) and not s.intersects(antenne): stege.append(s)
     kupfer = union([grund] + stege + [kapsel(*p.cap()) for p in gnd] + [Point(v).buffer(.9) for v in gvias])
     return [q for q in teile_von(kupfer) if any(q.intersects(Point(p.x, p.y).buffer(.9)) for p in gnd)]
 SICHTBAR = ("R", "C")                  # Beine, die man auch oben löten kann
