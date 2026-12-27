@@ -106,6 +106,25 @@ Lötseite (gespiegelt): oben die +5-V-Schiene, unten der Massedraht.
 
 ![Treiberplatine Lötseite](docs/fotos/treiber-loetseite.jpg)
 
+### Platine (Entwurf)
+
+> ⚠️ **Noch nicht umgesetzt und geprüft.** Das Layout wurde nur am Rechner kontrolliert,
+> die Platine ist bisher weder gefertigt noch aufgebaut oder getestet. Nachbau auf eigenes Risiko.
+
+Zweiseitige Platine, 100 × 65 mm, für ESP32, DFPlayer Mini, alle sechs Treiberstufen,
+Bewegungsmelder und zwei Lautsprecher. Die Pinbelegung ist dieselbe wie beim Lochraster-Aufbau.
+
+![Bestückungsplan der Platine, noch nicht umgesetzt und geprüft](platine/platine-vorschau.png)
+
+- [platine-druckvorlage.pdf](platine/platine-druckvorlage.pdf): Bestückungsplan, Stückliste und Papier-Anprobe 1:1
+- [wichteldisko-gerber.zip](platine/wichteldisko-gerber.zip): Gerber- und Bohrdaten für den Hersteller
+- `platine/layout.py` und `platine/erzeugen.py`: erzeugen beides
+  (`pip install numpy shapely matplotlib`, dann `python erzeugen.py`)
+
+Vor dem Bestellen Seite 2 der PDF auf 100 % drucken und die Module durchstecken. Für den ESP32 gibt
+es rechts zwei Lochreihen (22,86 und 25,4 mm Reihenabstand), bestückt wird nur die passende.
+Stecker J1 hat von oben die Reihenfolge 6, 4, 5, 1, 2, 3 (außen +5 V, innen Minus).
+
 ### Einbau im Sockel
 
 Die Tanzfläche lässt sich hochklappen, darunter sitzt die Elektronik auf der Bodenplatte.
