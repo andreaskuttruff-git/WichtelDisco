@@ -104,6 +104,7 @@ const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html>
  <button onclick="c('dunkler')">Dunkler</button>
  <button onclick="c('heller')">Heller</button>
 </div>
+<button id="vo" onclick="c('voll')">Netzteil</button>
 <div class="lights" id="li"></div>
 <input type="color" id="fa" value="#ff8000" aria-label="Farbe wählen">
 <div class="row small">
@@ -123,6 +124,8 @@ function show(s){
  b.className=s.pir?'':'grey';
  document.getElementById('lm').textContent='Helligkeit '+s.hell+' % · '+
   (s.licht==0?'Automatik':s.licht==1?fxn[s.fx]:s.farbe=='000000'?'aus':'feste Farbe');
+ const v=document.getElementById('vo');v.disabled=s.stark;v.className=s.stark||s.voll?'':'grey';
+ v.textContent=s.stark?'Netzteil 3 A erkannt: volles Licht':s.voll?'Mehr Licht freigegeben (Netzteil ab 2 A)':'Licht gedrosselt (PC?) – freigeben';
  lb.forEach((x,i)=>x.className=(s.licht==1&&s.fx==i)?'on':'');
 }
 function c(cmd,arg){

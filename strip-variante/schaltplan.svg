@@ -17,13 +17,14 @@
 <path d="M170,190 L320,190 L320,330 L420,330" fill="none" stroke="#7a3fc4" stroke-width="3" stroke-linejoin="round"/>
 <path d="M170,230 L220,230 L220,310 L200,310" fill="none" stroke="#2867b2" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="200" cy="310" r="5" fill="#222"/>
+<path d="M220,230 L260,230 L260,410 L420,410" fill="none" stroke="#2867b2" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="220" cy="230" r="5" fill="#2867b2"/>
+<rect x="331" y="401" width="48" height="18" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="355" y="395" text-anchor="middle" font-size="14" fill="#222">10 kΩ</text>
 <rect x="211" y="246" width="18" height="44" fill="#fff" stroke="#222" stroke-width="2"/>
-<text x="234" y="283" text-anchor="start" font-size="13" fill="#222">5,1 kΩ</text>
-<rect x="396" y="104" width="48" height="12" fill="#fff"/>
-<circle cx="398" cy="110" r="4" fill="#222"/><circle cx="442" cy="110" r="4" fill="#222"/><path d="M398,110 L438,92" stroke="#222" stroke-width="3"/>
-<text x="420" y="82" text-anchor="middle" font-size="14" fill="#222">Schalter</text>
+<text x="268" y="283" text-anchor="start" font-size="13" fill="#222">5,1 kΩ</text>
 <rect x="526" y="107" width="28" height="6" fill="#fff"/><path d="M528,98 V122 L550,110 Z" fill="#222"/><rect x="550" y="98" width="4" height="24" fill="#222"/>
-<text x="540" y="92" text-anchor="middle" font-size="14" fill="#222">1N4007</text>
+<text x="540" y="92" text-anchor="middle" font-size="14" fill="#222">1N5401</text>
 <path d="M710,110 L710,140" fill="none" stroke="#c8323c" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="710" cy="110" r="5" fill="#c8323c"/>
 <path d="M710,152 L710,190 L750,190" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
@@ -46,7 +47,7 @@
 <rect x="681" y="461" width="48" height="18" fill="#fff" stroke="#222" stroke-width="2"/>
 <text x="705" y="455" text-anchor="middle" font-size="14" fill="#222">1 kΩ</text>
 <rect x="526" y="587" width="28" height="6" fill="#fff"/><path d="M528,578 V602 L550,590 Z" fill="#222"/><rect x="550" y="578" width="4" height="24" fill="#222"/>
-<text x="540" y="572" text-anchor="middle" font-size="14" fill="#222">1N4007</text>
+<text x="540" y="572" text-anchor="middle" font-size="14" fill="#222">1N5401</text>
 <path d="M790,590 L790,577" fill="none" stroke="#c8323c" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="790" cy="590" r="5" fill="#c8323c"/>
 <path d="M790,567 L790,550" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
@@ -70,9 +71,10 @@
 <text x="430" y="295" text-anchor="start" font-size="15" fill="#222">D+ (grün)</text>
 <text x="430" y="335" text-anchor="start" font-size="15" fill="#222">D− (weiß)</text>
 <text x="430" y="375" text-anchor="start" font-size="15" fill="#222">GND (schwarz)</text>
+<text x="430" y="415" text-anchor="start" font-size="15" fill="#222">GPIO 34</text>
 <text x="430" y="455" text-anchor="start" font-size="15" fill="#222">Pin 5V</text>
 <text x="430" y="495" text-anchor="start" font-size="15" fill="#222">GPIO 13</text>
-<path d="M420,410 H560" stroke="#aaa" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M420,390 H560" stroke="#aaa" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="650" y="305" text-anchor="end" font-size="15" fill="#222">GPIO 18</text>
 <text x="650" y="395" text-anchor="end" font-size="15" fill="#222">GPIO 17</text>
 <text x="650" y="435" text-anchor="end" font-size="15" fill="#222">GPIO 16</text>
@@ -98,4 +100,7 @@
 <text x="840" y="555" text-anchor="start" font-size="15" fill="#222">GND</text>
 <text x="840" y="595" text-anchor="start" font-size="15" fill="#222">VCC</text>
 <text x="20" y="680" text-anchor="start" font-size="13" fill="#555">Verbunden sind Leitungen nur an den Punkten. Farben in Klammern nachmessen.</text>
+<rect x="802" y="98" width="18" height="104" rx="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="811" cy="110" r="4" fill="#c8323c"/><circle cx="811" cy="150" r="4" fill="#2e7d4f"/><circle cx="811" cy="190" r="4" fill="#222"/>
+<text x="822" y="92" text-anchor="end" font-size="14" fill="#222">Stecker</text>
 </svg>

@@ -24,6 +24,7 @@
 #include <WebServer.h>
 #include <Preferences.h>
 #include "effekte.h"     // LED-Anzahl, Takt und Lichteffekte
+#include "versorgung.h"  // PC oder starkes Netzteil?
 #include "webseite.h"    // Handy-Seite
 
 // ---------- Pins ----------
@@ -32,10 +33,15 @@
 #define DF_TX       17   // -> RX vom DFPlayer (über 1 kΩ)
 #define BUSY_PIN    19   // LOW = Lied läuft (über 1 kΩ)
 #define PIR_PIN     13
+#define CC_PIN      34   // <- CC der USB-C-Buchse (über 10 kΩ)
 #define BUTTON_PIN  0    // BOOT-Taste
 
 // ---------- Einstellungen ----------
-const uint16_t MAX_STROM    = 700;     // mA für den Strip, die Diode 1N4007 verträgt höchstens 1 A
+// Strom für den Strip in mA. ESP32 und DFPlayer brauchen in Spitzen bis zu 1 A zusätzlich.
+const uint16_t MAX_STROM    = 1200;    // nur wenn über CC ein 3-A-Netzteil erkannt wurde
+const uint16_t HAND_STROM   = 700;     // am Handy freigegeben, für Netzteile ab 2 A
+const uint16_t KLEIN_STROM  = NUM_LEDS + 90;   // am PC oder an unbekannter Versorgung: 1 mA je LED
+                                               // braucht der Strip schon dunkel, 90 mA bleiben fürs Licht
 const uint8_t  HELLIGKEIT   = 60;      // %, Startwert (danach gilt der am Handy eingestellte)
 const uint8_t  FALLBACK_TRACKS = 13;   // Anzahl Lieder, falls der DFPlayer sie nicht meldet
 const uint8_t  MAX_TRACKS   = 99;      // höhere Meldungen gelten als Fehler
@@ -62,6 +68,8 @@ uint8_t lastTrack = 0;          // zuletzt gespieltes Lied (0 = noch keins)
 uint8_t volume = VOLUME;
 uint8_t helligkeit = HELLIGKEIT;   // 10–100 %
 bool pirEnabled = true;
+Netzteil netzteil;              // Erkennung über CC
+bool vollVonHand = false;       // am Handy freigegeben, gilt nur bis zum Ausstecken
 
 enum Licht { AUTOMATIK, EFFEKT, FARBE };
 Licht licht = AUTOMATIK;        // am Handy gewählt
@@ -76,6 +84,27 @@ bool busySeen = false;          // hat der DFPlayer "spielt" gemeldet?
 uint32_t busyHighSince = 0;
 
 void setHelligkeit() { FastLED.setBrightness(helligkeit * 255 / 100); }
+
+// Erkanntes 3-A-Netzteil geht vor Freigabe am Handy, sonst gedrosselt
+void setStrom() {
+  uint16_t mA = netzteil.stark ? MAX_STROM : vollVonHand ? HAND_STROM : KLEIN_STROM;
+  FastLED.setMaxPowerInVoltsAndMilliamps(5, mA);
+}
+
+void pruefeVersorgung() {
+  static uint32_t letzte = 0;
+  if (millis() - letzte < 250) return;
+  letzte = millis();
+  uint32_t summe = 0;
+  for (uint8_t i = 0; i < 16; i++) summe += analogReadMilliVolts(CC_PIN);
+  bool vorher = netzteil.stark;
+  netzteil.messwert(summe / 16);
+  if (netzteil.stark != vorher) {
+    Serial.printf("Versorgung: %s (CC %lu mV)\n", netzteil.stark ? "3 A erlaubt" : "schwach oder PC",
+                  (unsigned long)(summe / 16));
+    setStrom();
+  }
+}
 
 // ---------- Ablauf ----------
 // Zufälliges Lied, aber nie dasselbe wie beim letzten Mal
@@ -161,11 +190,12 @@ void readTrackCount() {
 
 // ---------- Handy-Steuerung ----------
 void sendStatus() {
-  char buf[160];
+  char buf[220];
   snprintf(buf, sizeof(buf),
-           "{\"state\":%d,\"track\":%u,\"vol\":%u,\"pir\":%s,\"licht\":%d,\"fx\":%u,\"hell\":%u,\"farbe\":\"%02x%02x%02x\"}",
+           "{\"state\":%d,\"track\":%u,\"vol\":%u,\"pir\":%s,\"licht\":%d,\"fx\":%u,\"hell\":%u,\"stark\":%s,\"voll\":%s,\"farbe\":\"%02x%02x%02x\"}",
            state, lastTrack, (volume * 100 + MAX_VOLUME / 2) / MAX_VOLUME, pirEnabled ? "true" : "false",
-           licht, festerEffekt, helligkeit, festeFarbe.r, festeFarbe.g, festeFarbe.b);
+           licht, festerEffekt, helligkeit, netzteil.stark ? "true" : "false",
+           vollVonHand ? "true" : "false", festeFarbe.r, festeFarbe.g, festeFarbe.b);
   server.send(200, "application/json", buf);
 }
 
@@ -193,6 +223,7 @@ void handleCmd() {
     setHelligkeit();
     prefs.putUChar("hell", helligkeit);
   }
+  else if (c == "voll") { vollVonHand = !vollVonHand; setStrom(); }
   else if (c == "auto") licht = AUTOMATIK;
   else if (c == "fx") {                  // einen Effekt dauerhaft zeigen
     int n = arg.toInt();
@@ -234,7 +265,8 @@ void setup() {
   pirEnabled = prefs.getBool("pir", true);
 
   FastLED.addLeds<WS2812B, STRIP_PIN, GRB>(leds, NUM_LEDS).setCorrection(TypicalLEDStrip);
-  FastLED.setMaxPowerInVoltsAndMilliamps(5, MAX_STROM);
+  set_mcu_power_mW(0);                // Grenze gilt nur für den Strip, nicht für den ESP32
+  setStrom();                         // beginnt immer mit dem kleinen Wert
   setHelligkeit();
   FastLED.clear();
   leds[0] = CRGB::Red;                // Farbtest, stimmt die Reihenfolge nicht: GRB oben ändern
@@ -272,6 +304,7 @@ void zeichne() {
 
 void loop() {
   server.handleClient();
+  pruefeVersorgung();
   bool taste = buttonPressed();
   switch (state) {
     case IDLE:
